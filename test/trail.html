@@ -15,7 +15,7 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="That Last Page">
 <meta property="og:title" content="Today's word trail — can you beat my time?">
-<meta property="og:description" content="Find 4 hidden words through touching letters, using every letter once. No app needed.">
+<meta property="og:description" content="Find 5 hidden words through touching letters, using every letter once. No app needed.">
 
 
 <link rel="manifest" href="/manifest.json">
@@ -60,15 +60,15 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
 <script src="dare.js"></script>
 <script>
 (function () {
-  const W = window.WordTrail, N = W.SIZE;
+  const W = window.WordTrail;
   const dayFor = (d) => Math.max(0, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 10, 1)) / 86400000));
   const today = dayFor(new Date());
   const fromLink = parseInt(location.hash.slice(1), 10);
   const day = fromLink >= 1 && fromLink - 1 <= today ? fromLink - 1 : today;
-  const p = W.make(day);
-  const INKS = ["#262e43", "#a63d33", "#1a734d", "#734099"];
-  document.getElementById("title").textContent = "Word trail #" + p.number;
-  document.getElementById("intro").innerHTML = `Find 4 words about <b>${p.theme}</b>. Trace each through touching letters; use every letter once.`;
+  const p = W.make(day), N = p.size;
+  const INKS = ["#262e43", "#a63d33", "#1a734d", "#734099", "#b36b14"];
+  document.getElementById("title").textContent = "Word trail #" + p.number + " · " + p.level;
+  document.getElementById("intro").innerHTML = `Find ${p.words.length} words about <b>${p.theme}</b>. Trace each through touching letters; use every letter once.`;
   const canvas = document.getElementById("grid"), ctx = canvas.getContext("2d");
   let trace = [], found = {}, started = null, doneSecs = null;
   const key = "lp.trail." + day;
@@ -104,7 +104,7 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
     if (c === last || c < 0) return;
     moved = true;
     if (trace.length >= 2 && trace[trace.length - 2] === c) { trace.pop(); draw(); return; }
-    if (open(c) && !trace.includes(c) && W.neighbours(last).includes(c)) { trace.push(c); draw(); }
+    if (open(c) && !trace.includes(c) && W.neighbours(last, N).includes(c)) { trace.push(c); draw(); }
   });
   canvas.addEventListener("pointerup", () => {
     dragging = false;

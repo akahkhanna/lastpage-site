@@ -40,7 +40,7 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
 <main class="sheet"><div class="wrap content game-page"><a class="back" href="/games/">← Games</a>
 
   <h1 id="title">Dot to dot</h1>
-  <p>One line through every square, passing 1 to 8 in order.</p>
+  <p id="rule">One line through every square, passing the numbers in order.</p>
   <canvas id="grid" aria-label="Dot to dot grid"></canvas>
   <p class="pencil" id="status">start on 1</p>
   <button class="small" id="rub" hidden>rub out</button>
@@ -58,13 +58,14 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
 <script src="dare.js"></script>
 <script>
 (function () {
-  const D = window.DotToDot, N = D.SIZE;
+  const D = window.DotToDot;
   const dayFor = (d) => Math.max(0, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 10, 1)) / 86400000));
   const today = dayFor(new Date());
   const fromLink = parseInt(location.hash.slice(1), 10);
   const day = fromLink >= 1 && fromLink - 1 <= today ? fromLink - 1 : today;
-  const p = D.make(day);
-  document.getElementById("title").textContent = "Dot to dot #" + p.number;
+  const p = D.make(day), N = p.size;
+  document.getElementById("title").textContent = "Dot to dot #" + p.number + " · " + p.level;
+  document.getElementById("rule").textContent = "One line through every square, passing 1 to " + p.count + " in order. It can't cross the thick lines.";
   const canvas = document.getElementById("grid"), ctx = canvas.getContext("2d");
   let line = [], started = null, doneSecs = null;
   const key = "lp.dots." + day;
@@ -84,6 +85,14 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
     ctx.fillStyle = "rgba(36,55,126,.07)"; line.forEach((c) => ctx.fillRect((c % N) * s + 2, Math.floor(c / N) * s + 2, s - 4, s - 4));
     ctx.strokeStyle = "rgba(95,95,95,.35)"; ctx.lineWidth = 1.2; ctx.beginPath();
     for (let i = 0; i <= N; i++) { ctx.moveTo(i * s, 0); ctx.lineTo(i * s, side); ctx.moveTo(0, i * s); ctx.lineTo(side, i * s); }
+    ctx.stroke();
+    // Walls: thick pen strokes on the edges the line can't cross (as the app).
+    ctx.strokeStyle = "#5f5f5f"; ctx.lineWidth = Math.max(4, s * 0.11); ctx.lineCap = "round"; ctx.beginPath();
+    for (const key of p.walls) {
+      const a = Math.floor(key / (N * N)), b = key % (N * N), r = Math.floor(a / N), c = a % N;
+      if (b === a + 1) { ctx.moveTo((c + 1) * s, r * s); ctx.lineTo((c + 1) * s, (r + 1) * s); }
+      else { ctx.moveTo(c * s, (r + 1) * s); ctx.lineTo((c + 1) * s, (r + 1) * s); }
+    }
     ctx.stroke();
     if (line.length > 1) {
       ctx.strokeStyle = "#262e43"; ctx.lineWidth = s * 0.22; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath();
@@ -110,7 +119,7 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
       if (p.dots[c] !== 1) { held = null; return; }
       line = [c]; held = 0; if (!started) started = Date.now();
     } else if (line.indexOf(c) >= 0) held = line.indexOf(c);
-    else if (D.adjacent(line[line.length - 1], c)) { held = line.length - 1; reach(c); }
+    else if (D.canStep(p, line[line.length - 1], c)) { held = line.length - 1; reach(c); }
     else held = null;
   }
   function reach(c) {
@@ -135,8 +144,8 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
     let next = Math.max(0, ...drawn.map((x) => p.dots[x] || 0)) + 1;
     for (const s of steps) {
       const end = drawn[drawn.length - 1];
-      if (!D.adjacent(end, s) || drawn.includes(s)) break;
-      if (p.dots[end] === D.DOTS) break;   // the last number ends the line
+      if (!D.canStep(p, end, s) || drawn.includes(s)) break;
+      if (p.dots[end] === p.count) break;   // the last number ends the line
       if (p.dots[s]) { if (p.dots[s] !== next) break; next++; }
       drawn.push(s);
     }
