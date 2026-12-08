@@ -337,3 +337,11 @@ button.small { background:none; border:0; padding:0; color:var(--red); font-weig
 .after-game { max-width:560px; margin:22px 0 6px; padding-top:16px; border-top:1px solid var(--soft-border) }
 .after-game .after-line { margin:0 0 10px; color:var(--muted); font-size:15px }
 .after-game .button { margin:0 8px 8px 0 }
+
+/* Below a game on its own page: how to play, and the story (what search engines read). */
+.about { margin-top: 44px; padding-top: 24px; border-top: 1px dashed var(--border); max-width: 640px }
+.about h2 { font-size: 22px; margin: 26px 0 8px }
+.about h2:first-child { margin-top: 0 }
+.about p, .about li { margin: 0 0 12px; line-height: 1.55 }
+.about ul { padding-left: 20px; margin: 0 0 12px }
+.page-heading h1.long { font-size: clamp(36px, 5.4vw, 58px); max-width: 15em }
