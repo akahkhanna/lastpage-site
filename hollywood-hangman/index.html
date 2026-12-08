@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Old addresses: the GitHub copy goes straight to thatlastpage.app; the old vercel.app address
+   brings this browser's saved bits (address, name, families, puzzle results) along, once. */
+(function(){var h=location.hostname,to=location.pathname+location.search+location.hash;
+if(h==="akahkhanna.github.io"){location.replace("https://thatlastpage.app"+to.replace(/^\/lastpage-site/,""));return}
+if(h==="thatlastpage.vercel.app"){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("lp.")===0)d[k]=localStorage.getItem(k)}}catch(e){}
+location.replace("https://thatlastpage.app/move.html#"+encodeURIComponent(JSON.stringify({d:d,to:to})));
+document.write('<plaintext style="display:none">')/* the rest of the old page never runs */}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hollywood Movie Guessing Game: Hangman Online | That Last Page</title>
+<meta name="description" content="The Hollywood movie guessing game: vowels filled in, cross off a letter of HOLLYWOOD for every wrong guess. Play the phone, or send a friend a film on WhatsApp. No app needed.">
+<link rel="canonical" href="https://thatlastpage.app/hollywood-hangman/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="That Last Page">
+<meta property="og:title" content="Guess the Hollywood film 🎬">
+<meta property="og:description" content="Vowels filled in, nine chances to cross off HOLLYWOOD. Tap to play, no app needed.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hollywood hangman · That Last Page", "url": "https://thatlastpage.app/hollywood-hangman/", "description": "The Hollywood movie guessing game: vowels filled in, cross off a letter of HOLLYWOOD for every wrong guess. Play the phone, or send a friend a film on WhatsApp. No app needed.", "applicationCategory": "GameApplication", "operatingSystem": "Any (in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "That Last Page", "url": "https://thatlastpage.app/"}}</script>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="theme-color" content="#fbf8f0">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/play/play.css">
+</head>
+<body data-game="hangman" data-variant="hollywood">
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="/games/"><span class="brand-mark" aria-hidden="true"></span>That Last Page</a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="/games/" aria-current="page">Games</a>
+      <a href="/board/">Family board</a>
+    </nav>
+  </div>
+</header>
+<main class="sheet"><div class="wrap content game-page">
+  <a class="back" href="/games/">← Games</a>
+  <h1 id="title">Hollywood hangman</h1>
+  <div id="app"></div>
+  <div class="after-game" id="afterGame" hidden></div>
+  <p class="pencil" id="copied" hidden>Copied. Paste it in the chat.</p>
+
+  <article class="about">
+<h2>How to play the Hollywood game</h2>
+    <p>One person thinks of an English film and writes it as dashes, one for each letter, leaving gaps between the words. The vowels (A, E, I, O, U) go in straight away. <strong>HOLLYWOOD</strong> goes at the top of the page.</p>
+    <p>The other person guesses consonants one at a time. A right letter goes into every place it appears. A wrong one crosses off the next letter of HOLLYWOOD. That's nine wrong guesses. Fill in the whole title before HOLLYWOOD is gone and you win.</p>
+    <p>Numbers count as letters, so a sequel's 2 or 3 has to be guessed too.</p>
+
+    <h2>Tips for guessing</h2>
+    <ul>
+      <li><strong>Start with the common ones:</strong> T, N, R, S and H turn up in most titles.</li>
+      <li><strong>Look at the short words.</strong> A three-letter word with an E at the end is very often THE.</li>
+      <li><strong>Count the words.</strong> One long word is usually a name or a place, and four or five short ones is usually a phrase.</li>
+      <li><strong>Think of the setter.</strong> Everyone has a favourite film they always pick.</li>
+    </ul>
+
+    <h2>Play the phone, or a friend</h2>
+    <ul>
+      <li><strong>Play the phone:</strong> it picks a film and you guess.</li>
+      <li><strong>Play a friend, live:</strong> send a link and take turns setting films for each other, in any browser or the iPhone app.</li>
+      <li><strong>Send a film by link:</strong> write one, send it on WhatsApp, and the link keeps it hidden until they've guessed.</li>
+    </ul>
+    <p>There's nothing to install and no sign-up.</p>
+
+    <h2>The other half of the Bollywood game</h2>
+    <p>In Indian classrooms the film game was mostly <a href="/bollywood-hangman/">Bollywood</a>, with BOLLYWOOD written across the top of the page. Hollywood was its cousin, for the kids who'd seen Jurassic Park three times and wanted to show it. The rules were the same: vowels given, consonants guessed, a letter crossed out for every miss. Whoever guessed it set the next one.</p>
+    <p>More from the last page: <a href="/hangman-online/">plain hangman</a>, <a href="/flames/">FLAMES</a>, <a href="/name-place-animal-thing/">Name Place Animal Thing</a> and <a href="/games/">all the games</a>.</p>
+  </article>
+
+<footer class="page-footer"><a href="/games/">Games</a><a href="/board/">Family board</a><a href="https://apps.apple.com/app/id6831963769">The app, on iPhone</a><a href="/privacy.html">Privacy</a><a href="/help/">Help</a></footer>
+</div></main>
+<script src="/play/play.js"></script>
+<script src="/hangman/rules.js"></script>
+<script src="/play/room.js"></script>
+<script src="/play/live.js"></script>
+<script src="/play/solo.js"></script>
+<script src="/push.js"></script>
+<script src="/play/page.js"></script>
+</body>
+</html>
