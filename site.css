@@ -345,3 +345,4 @@ button.small { background:none; border:0; padding:0; color:var(--red); font-weig
 .about p, .about li { margin: 0 0 12px; line-height: 1.55 }
 .about ul { padding-left: 20px; margin: 0 0 12px }
 .page-heading h1.long { font-size: clamp(36px, 5.4vw, 58px); max-width: 15em }
+.lower-links .soon { color:var(--muted); font-weight:700 }
