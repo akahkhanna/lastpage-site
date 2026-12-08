@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Old addresses: the GitHub copy goes straight to thatlastpage.app; the old vercel.app address
+   brings this browser's saved bits (address, name, families, puzzle results) along, once. */
+(function(){var h=location.hostname,to=location.pathname+location.search+location.hash;
+if(h==="akahkhanna.github.io"){location.replace("https://thatlastpage.app"+to.replace(/^\/lastpage-site/,""));return}
+if(h==="thatlastpage.vercel.app"){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("lp.")===0)d[k]=localStorage.getItem(k)}}catch(e){}
+location.replace("https://thatlastpage.app/move.html#"+encodeURIComponent(JSON.stringify({d:d,to:to})));
+document.write('<plaintext style="display:none">')/* the rest of the old page never runs */}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book Cricket Online: Play a Friend Over WhatsApp | That Last Page</title>
+<meta name="description" content="Play book cricket online, the notebook way: flip to a page, the last digit is your runs. Play the phone, or send a friend a link on WhatsApp. No app needed.">
+<link rel="canonical" href="https://thatlastpage.app/book-cricket/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="That Last Page">
+<meta property="og:title" content="Book cricket: your turn! 🏏">
+<meta property="og:description" content="Flip a page, the last digit is your runs. Tap to play, no app needed.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Book cricket · That Last Page", "url": "https://thatlastpage.app/book-cricket/", "description": "Play book cricket online, the notebook way: flip to a page, the last digit is your runs. Play the phone, or send a friend a link on WhatsApp. No app needed.", "applicationCategory": "GameApplication", "operatingSystem": "Any (in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "That Last Page", "url": "https://thatlastpage.app/"}}</script>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="theme-color" content="#fbf8f0">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/play/play.css">
+</head>
+<body data-game="bookCricket">
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="/games/"><span class="brand-mark" aria-hidden="true"></span>That Last Page</a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="/games/" aria-current="page">Games</a>
+      <a href="/board/">Family board</a>
+    </nav>
+  </div>
+</header>
+<main class="sheet"><div class="wrap content game-page">
+  <a class="back" href="/games/">← Games</a>
+  <h1 id="title">Book cricket</h1>
+  <div id="app"></div>
+  <div class="after-game" id="afterGame" hidden></div>
+  <p class="pencil" id="copied" hidden>Copied. Paste it in the chat.</p>
+
+  <article class="about">
+<h2>How to play book cricket</h2>
+    <p>You need a book with plenty of pages. A textbook is best, because nobody minds if it gets bent. Open it anywhere and look at the page number on the left. Its last digit is what you scored off that ball.</p>
+    <ul>
+      <li><strong>2, 4 or 6</strong>: that many runs.</li>
+      <li><strong>0</strong>: you're out.</li>
+      <li><strong>8</strong>: a no ball. One run, and the ball doesn't count.</li>
+    </ul>
+    <p>Here each side bats for 3 overs (18 balls) with 3 wickets. Then the other side chases. Pass the target and you've won, even with balls to spare.</p>
+    <p>You only ever get 0, 2, 4, 6 or 8 because the left-hand page of an open book is always even. That's why the rules work. Somebody worked that out in a classroom a long time ago and every school copied it.</p>
+
+    <h2>Play book cricket online with a friend</h2>
+    <p>Above, you can play the phone on your own, or play a friend two ways:</p>
+    <ul>
+      <li><strong>Live:</strong> send them a link and you both play at once, one on an iPhone with the app and the other in any browser, or both in a browser.</li>
+      <li><strong>A turn at a time:</strong> take your over, send the link on WhatsApp, and they bat whenever they open it. It works like a long-distance match between two benches.</li>
+    </ul>
+    <p>Nobody has to download anything or sign up. A link is all it takes.</p>
+
+    <h2>The rules changed from school to school</h2>
+    <p>Every class had its own version. In some, 8 was a four rather than a no ball. In others you looked at the right-hand page instead, so odd numbers counted and 1 was a single. Some classes played "last man stands", where the final batter keeps going alone. Others had a rule that the page you flipped to had to be further on than the last one, so nobody could keep opening the same lucky page. If your school played it differently, keep score your way. The page numbers won't mind.</p>
+
+    <h2>Why it was the best game in the last period</h2>
+    <p>Book cricket needed nothing you didn't already have. You didn't need a ball or a ground, or even a second person, since you could play India against Australia by yourself. It looked like reading. Done carefully, a whole Test match could go on behind a propped-up geography book while the teacher wrote on the board.</p>
+    <p>This website is the back of that notebook, kept for anyone who remembers it. There's also <a href="/flames/">FLAMES</a>, <a href="/name-place-animal-thing/">Name Place Animal Thing</a>, <a href="/dots-and-boxes/">dots and boxes</a> and <a href="/games/">the rest of the games</a>.</p>
+  </article>
+
+<footer class="page-footer"><a href="/games/">Games</a><a href="/board/">Family board</a><span>iPhone app coming soon</span><a href="/privacy.html">Privacy</a><a href="/help/">Help</a></footer>
+</div></main>
+<script src="/play/play.js"></script>
+<script src="/hangman/rules.js"></script>
+<script src="/play/room.js"></script>
+<script src="/play/live.js"></script>
+<script src="/play/solo.js"></script>
+<script src="/push.js"></script>
+<script src="/play/page.js"></script>
+</body>
+</html>

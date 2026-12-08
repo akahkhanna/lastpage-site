@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Old addresses: the GitHub copy goes straight to thatlastpage.app; the old vercel.app address
+   brings this browser's saved bits (address, name, families, puzzle results) along, once. */
+(function(){var h=location.hostname,to=location.pathname+location.search+location.hash;
+if(h==="akahkhanna.github.io"){location.replace("https://thatlastpage.app"+to.replace(/^\/lastpage-site/,""));return}
+if(h==="thatlastpage.vercel.app"){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("lp.")===0)d[k]=localStorage.getItem(k)}}catch(e){}
+location.replace("https://thatlastpage.app/move.html#"+encodeURIComponent(JSON.stringify({d:d,to:to})));
+document.write('<plaintext style="display:none">')/* the rest of the old page never runs */}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noughts and Crosses Online with a Friend | That Last Page</title>
+<meta name="description" content="Noughts and crosses (tic-tac-toe) online, ticks against crosses like the back of a school notebook. Play the phone or send a friend a link. No app, no sign-up.">
+<link rel="canonical" href="https://thatlastpage.app/noughts-and-crosses/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="That Last Page">
+<meta property="og:title" content="Noughts & crosses: your turn! ✓✗">
+<meta property="og:description" content="Ticks against crosses, a turn at a time. Tap to play, no app needed.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Noughts & crosses · That Last Page", "url": "https://thatlastpage.app/noughts-and-crosses/", "description": "Noughts and crosses (tic-tac-toe) online, ticks against crosses like the back of a school notebook. Play the phone or send a friend a link. No app, no sign-up.", "applicationCategory": "GameApplication", "operatingSystem": "Any (in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "That Last Page", "url": "https://thatlastpage.app/"}}</script>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="theme-color" content="#fbf8f0">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/play/play.css">
+</head>
+<body data-game="noughtsCrosses">
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="/games/"><span class="brand-mark" aria-hidden="true"></span>That Last Page</a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="/games/" aria-current="page">Games</a>
+      <a href="/board/">Family board</a>
+    </nav>
+  </div>
+</header>
+<main class="sheet"><div class="wrap content game-page">
+  <a class="back" href="/games/">← Games</a>
+  <h1 id="title">Noughts & crosses</h1>
+  <div id="app"></div>
+  <div class="after-game" id="afterGame" hidden></div>
+  <p class="pencil" id="copied" hidden>Copied. Paste it in the chat.</p>
+
+  <article class="about">
+<h2>How to play noughts and crosses</h2>
+    <p>Draw two lines down and two across to make nine squares. One of you is ✓ and the other is ✗, and you take turns marking a square. Get three in a row, across, down or corner to corner, and you've won. Fill the grid with no line and it's a draw. Some people call that a "cat's game".</p>
+    <p>On the back page of a notebook it was usually ticks against crosses. Everyone had a pen that could make both, and a ✓ is quicker than a careful O. So that's what's here.</p>
+
+    <h2>How not to lose</h2>
+    <ul>
+      <li>If you go first, take a corner. It gives the other player the most ways to go wrong.</li>
+      <li>If they take a corner, take the middle. If they take the middle, take a corner.</li>
+      <li>Always block a line of two before you start one of your own.</li>
+      <li>The winning move is a fork: one mark that makes two lines of two at once. They can only block one.</li>
+    </ul>
+    <p>If both players get it right, every game ends in a draw. The fun is in catching someone who isn't concentrating.</p>
+
+    <h2>Play a friend online</h2>
+    <p>Pick <strong>play a friend, live</strong> and send the link. They open it in the app or any browser and you play at the same time. Or pick <strong>take turns by link</strong>: make your move, send it on WhatsApp, and they reply whenever they get to it. It's a game that can last all day between lessons. You don't need an app or an account.</p>
+
+    <h2>Tic-tac-toe, X's and O's, zero kaata</h2>
+    <p>It has a different name depending on where you grew up. In Britain and India it's noughts and crosses, in America it's tic-tac-toe, and in plenty of Indian classrooms it was <em>zero kaata</em>. The game is the same everywhere: one small grid, drawn in the margin or on the last page, scribbled over and drawn again until the bell went.</p>
+    <p>More games from the back of the notebook: <a href="/book-cricket/">book cricket</a>, <a href="/dots-and-boxes/">dots and boxes</a>, <a href="/flames/">FLAMES</a> and <a href="/games/">everything else</a>.</p>
+  </article>
+
+<footer class="page-footer"><a href="/games/">Games</a><a href="/board/">Family board</a><span>iPhone app coming soon</span><a href="/privacy.html">Privacy</a><a href="/help/">Help</a></footer>
+</div></main>
+<script src="/play/play.js"></script>
+<script src="/hangman/rules.js"></script>
+<script src="/play/room.js"></script>
+<script src="/play/live.js"></script>
+<script src="/play/solo.js"></script>
+<script src="/push.js"></script>
+<script src="/play/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Old addresses: the GitHub copy goes straight to thatlastpage.app; the old vercel.app address
+   brings this browser's saved bits (address, name, families, puzzle results) along, once. */
+(function(){var h=location.hostname,to=location.pathname+location.search+location.hash;
+if(h==="akahkhanna.github.io"){location.replace("https://thatlastpage.app"+to.replace(/^\/lastpage-site/,""));return}
+if(h==="thatlastpage.vercel.app"){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("lp.")===0)d[k]=localStorage.getItem(k)}}catch(e){}
+location.replace("https://thatlastpage.app/move.html#"+encodeURIComponent(JSON.stringify({d:d,to:to})));
+document.write('<plaintext style="display:none">')/* the rest of the old page never runs */}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Name Place Animal Thing Online Multiplayer | That Last Page</title>
+<meta name="description" content="Play Name Place Animal Thing online with 2 to 8 friends. One letter, everyone writes at once, first to finish shouts STOP. Send a link on WhatsApp, no app needed.">
+<link rel="canonical" href="https://thatlastpage.app/name-place-animal-thing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="That Last Page">
+<meta property="og:title" content="Name Place Animal Thing: join my game ✏️">
+<meta property="og:description" content="One letter, everyone writes at once. Tap to join, no app needed.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Name Place Animal Thing · That Last Page", "url": "https://thatlastpage.app/name-place-animal-thing/", "description": "Play Name Place Animal Thing online with 2 to 8 friends. One letter, everyone writes at once, first to finish shouts STOP. Send a link on WhatsApp, no app needed.", "applicationCategory": "GameApplication", "operatingSystem": "Any (in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "That Last Page", "url": "https://thatlastpage.app/"}}</script>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="theme-color" content="#fbf8f0">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/play/play.css">
+</head>
+<body data-game="namePlace">
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="/games/"><span class="brand-mark" aria-hidden="true"></span>That Last Page</a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="/games/" aria-current="page">Games</a>
+      <a href="/board/">Family board</a>
+    </nav>
+  </div>
+</header>
+<main class="sheet"><div class="wrap content game-page">
+  <a class="back" href="/games/">← Games</a>
+  <h1 id="title">Name Place Animal Thing</h1>
+  <div id="app"></div>
+  <div class="after-game" id="afterGame" hidden></div>
+  <p class="pencil" id="copied" hidden>Copied. Paste it in the chat.</p>
+
+  <article class="about">
+<h2>How to play Name Place Animal Thing</h2>
+    <p>Rule four columns across the page: <strong>Name, Place, Animal, Thing</strong>. Someone picks a letter. Then everyone writes, as fast as they can, a name, a place, an animal and a thing that start with that letter.</p>
+    <p>With <strong>R</strong> you might write: Rahul, Ranchi, rabbit, radio.</p>
+    <p>The first person to fill every column shouts <strong>STOP!</strong>, and everyone else's pens go down. Here you get three seconds of grace once someone stops, because that's fair.</p>
+
+    <h2>Scoring</h2>
+    <ul>
+      <li><strong>10 points</strong> for an answer nobody else wrote.</li>
+      <li><strong>5 points</strong> if someone else wrote the same thing.</li>
+      <li><strong>0</strong> for a blank or a wrong one. The group decides what's wrong, and you can tick or cross each other's answers.</li>
+      <li><strong>Q and Z score double</strong>, because try it. X is left out altogether.</li>
+    </ul>
+    <p>Add up after each round, pick the next letter, and go again.</p>
+
+    <h2>Play it online with friends</h2>
+    <p>Pick <strong>play a friend, live</strong>, choose how many are playing (2 to 8), and send the link to your WhatsApp group. Everyone opens it in their browser, or in the app on an iPhone, and writes at the same time on their own phone. Nobody has to install anything. It's good for cousins in three different cities, a family group on a Sunday, or a party where everyone already has a phone in their hand.</p>
+    <p>You can also add a <strong>Film</strong> or <strong>Food</strong> column if four isn't hard enough.</p>
+
+    <h2>Every school had its own rules</h2>
+    <p>Some played Name Place Animal Thing with a fifth column for films, some with fruits or flowers, some with "famous person". Some gave 10 points only if you were the only one with any answer in a column. In some houses the argument over whether a "thing" can be a brand name lasted longer than the game. Is Rasna a thing? Your group decides.</p>
+    <p>It was the game for the end of term, long car journeys and power cuts. All it took was paper, a pen each and someone loud enough to say the letter.</p>
+    <p>More games: <a href="/flames/">FLAMES</a>, <a href="/bollywood-hangman/">Bollywood hangman</a>, <a href="/book-cricket/">book cricket</a> and <a href="/games/">everything else</a>.</p>
+  </article>
+
+<footer class="page-footer"><a href="/games/">Games</a><a href="/board/">Family board</a><span>iPhone app coming soon</span><a href="/privacy.html">Privacy</a><a href="/help/">Help</a></footer>
+</div></main>
+<script src="/play/play.js"></script>
+<script src="/hangman/rules.js"></script>
+<script src="/play/room.js"></script>
+<script src="/play/live.js"></script>
+<script src="/play/solo.js"></script>
+<script src="/push.js"></script>
+<script src="/play/page.js"></script>
+</body>
+</html>

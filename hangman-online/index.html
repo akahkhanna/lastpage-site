@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Old addresses: the GitHub copy goes straight to thatlastpage.app; the old vercel.app address
+   brings this browser's saved bits (address, name, families, puzzle results) along, once. */
+(function(){var h=location.hostname,to=location.pathname+location.search+location.hash;
+if(h==="akahkhanna.github.io"){location.replace("https://thatlastpage.app"+to.replace(/^\/lastpage-site/,""));return}
+if(h==="thatlastpage.vercel.app"){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("lp.")===0)d[k]=localStorage.getItem(k)}}catch(e){}
+location.replace("https://thatlastpage.app/move.html#"+encodeURIComponent(JSON.stringify({d:d,to:to})));
+document.write('<plaintext style="display:none">')/* the rest of the old page never runs */}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hangman Online: Play With a Friend Over WhatsApp | That Last Page</title>
+<meta name="description" content="Play hangman online, the way it was drawn in a school notebook: six wrong guesses for head, body, arms and legs. Play the phone, or send a friend a word by link. No app needed.">
+<link rel="canonical" href="https://thatlastpage.app/hangman-online/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="That Last Page">
+<meta property="og:title" content="Can you guess my word? ✏️">
+<meta property="og:description" content="Hangman from the back of the notebook. Tap to play, no app needed.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hangman · That Last Page", "url": "https://thatlastpage.app/hangman-online/", "description": "Play hangman online, the way it was drawn in a school notebook: six wrong guesses for head, body, arms and legs. Play the phone, or send a friend a word by link. No app needed.", "applicationCategory": "GameApplication", "operatingSystem": "Any (in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "That Last Page", "url": "https://thatlastpage.app/"}}</script>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="theme-color" content="#fbf8f0">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/play/play.css">
+</head>
+<body data-game="hangman" data-variant="hangman">
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="/games/"><span class="brand-mark" aria-hidden="true"></span>That Last Page</a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="/games/" aria-current="page">Games</a>
+      <a href="/board/">Family board</a>
+    </nav>
+  </div>
+</header>
+<main class="sheet"><div class="wrap content game-page">
+  <a class="back" href="/games/">← Games</a>
+  <h1 id="title">Hangman</h1>
+  <div id="app"></div>
+  <div class="after-game" id="afterGame" hidden></div>
+  <p class="pencil" id="copied" hidden>Copied. Paste it in the chat.</p>
+
+  <article class="about">
+<h2>How to play hangman</h2>
+    <p>One person thinks of a word and draws a dash for each letter. The other guesses letters one at a time. A right guess goes into every place that letter appears. A wrong guess adds a piece to the drawing: the head, then the body, then each arm, then each leg.</p>
+    <p>That's <strong>six wrong guesses</strong>. Finish the word before the last leg goes on and you've won. If not, you've been hanged and the setter gets to gloat.</p>
+    <p>When you set a word for a friend, you can add a short hint like "a fruit" or "in the classroom". It's kinder, and it makes the long words fair.</p>
+
+    <h2>How to get better at it</h2>
+    <ul>
+      <li><strong>Vowels first:</strong> E and A are in more words than not.</li>
+      <li><strong>Then the common consonants:</strong> R, S, T, N and L.</li>
+      <li><strong>Look at the shape.</strong> A long word with three blanks at the end often finishes in -ING or -ION.</li>
+      <li><strong>When you set one,</strong> short words with odd letters are hardest to guess. JAZZ beats ELEPHANT.</li>
+    </ul>
+
+    <h2>Play hangman with a friend online</h2>
+    <ul>
+      <li><strong>Play the phone:</strong> it picks the word and you guess.</li>
+      <li><strong>Play a friend, live:</strong> send a link and take turns setting words for each other, in any browser or the iPhone app.</li>
+      <li><strong>Send a word by link:</strong> write a word and a hint, send it on WhatsApp, and the link keeps it hidden until they've guessed.</li>
+    </ul>
+    <p>There's no app to install and nothing to sign up for.</p>
+
+    <h2>Drawn on the last page</h2>
+    <p>Hangman is older than any of us. It goes back at least to Victorian England, and it ended up in the back of every school notebook because it needs only a pen and a word. Everyone drew the gallows slightly differently. Some added a face, some added a rope, and some gave you extra chances for hands and feet when they were feeling generous.</p>
+    <p>If you're after films, try the <a href="/bollywood-hangman/">Bollywood</a> or <a href="/hollywood-hangman/">Hollywood</a> version, where you cross off the letters of the title instead. More games: <a href="/flames/">FLAMES</a>, <a href="/book-cricket/">book cricket</a> and <a href="/games/">everything else</a>.</p>
+  </article>
+
+<footer class="page-footer"><a href="/games/">Games</a><a href="/board/">Family board</a><span>iPhone app coming soon</span><a href="/privacy.html">Privacy</a><a href="/help/">Help</a></footer>
+</div></main>
+<script src="/play/play.js"></script>
+<script src="/hangman/rules.js"></script>
+<script src="/play/room.js"></script>
+<script src="/play/live.js"></script>
+<script src="/play/solo.js"></script>
+<script src="/push.js"></script>
+<script src="/play/page.js"></script>
+</body>
+</html>
