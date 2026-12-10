@@ -330,7 +330,7 @@
   const after = document.getElementById("afterGame");
   after.innerHTML = `<p class="after-line">Fancy another? Start your own and send the link.</p>
     <p><a class="button primary" href="/games/">Start your own game <span aria-hidden="true">→</span></a>
-    ${iPhone ? ` <span class="note">The iPhone app is coming soon.</span>` : ""}</p>`;
+    ${iPhone ? ` <a class="button" href="https://apps.apple.com/app/id6831963769">Get That Last Page for iPhone</a>` : ""}</p>`;
   new MutationObserver(() => { after.hidden = !app.querySelector("#again, #newMatch, #new, #next"); })
     .observe(app, { childList: true, subtree: true });
 
