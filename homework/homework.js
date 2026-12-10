@@ -294,7 +294,7 @@
     if (b.dataset.invite) {
       const f = families().find((x) => x.code === b.dataset.invite);
       $("invitePane").innerHTML = `<p>Send them the link. They join under their name, and game invites and challenges find them.</p><p class="small">Or they type the code <code>${f.code}</code>.</p><div class="share-row" id="inviteShare"></div>`;
-      shareRow($("inviteShare"), `Join our family "${f.name}" in That Last Page ✏️ then games and challenges find you by name:`, location.origin + "/f/#" + f.code, f.code);
+      shareRow($("inviteShare"), `Join our family "${f.name}" on That Last Page ✏️\nWe'll see each other's puzzle times every day, and can start games together.`, location.origin + "/f/#" + f.code);
       openPane("invite");
     }
     if (b.dataset.leave) {

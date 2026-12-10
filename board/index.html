@@ -164,8 +164,8 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
     if (e.target.closest('[data-dialog="settings"]')) renderSettings();
     if (e.target.closest('[data-dialog="address"]')) $("myAddr").textContent = me || "(none yet: join a family first)";
     if (e.target.closest('[data-dialog="invite"]') && current) {
-      const text = `Join our family "${current.name}" in That Last Page ✏️ then games and challenges find you by name:`;
-      const url = location.origin + "/f/#" + current.code, both = text + "\n" + url + "\n(or type the code " + current.code + ")";
+      const text = `Join our family "${current.name}" on That Last Page ✏️\nWe'll see each other's puzzle times every day, and can start games together.`;
+      const url = location.origin + "/f/#" + current.code, both = text + "\n" + url;
       $("invitePane").innerHTML = `<p>Send them the link. They join under their name, and their puzzle times line up here.</p><p class="board-note">Or they type the code <code>${current.code}</code>.</p>
         <div class="dialog-actions"><a class="button primary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(both)}">Send on WhatsApp</a> <button class="button" id="copyInvite">Copy the message</button></div><p class="board-note" id="copiedInvite" hidden>Copied.</p>`;
       $("copyInvite").onclick = async () => { try { await navigator.clipboard.writeText(both); $("copiedInvite").hidden = false; } catch { prompt("Copy this:", both); } };
