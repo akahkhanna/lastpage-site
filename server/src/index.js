@@ -60,6 +60,13 @@ function indiaDay(now = Date.now()) {
   return Math.max(0, Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(2026, 10, 1)) / 86400000));
 }
 
+/// Daily counts for `./peek stats` (rooms made, rooms someone joined, families, tests, puzzle
+/// results): numbers only, no codes, names or addresses. Never gets in the way of the request.
+async function tally(env, ...what) {
+  try { await box(env, "stats").fetch("https://box/stat-add", { method: "POST", body: JSON.stringify({ day: indiaDay(), what }) }); }
+  catch (e) { console.log("tally", String(e)); }
+}
+
 /// Every evening: a browser with notifications on, a streak of 2 days or more, and nothing
 /// played today hears "your 5-day streak is waiting". (The iPhone app reminds itself.) Only
 /// browsers in a family have their times on the server, so only they can be nudged.
@@ -109,6 +116,7 @@ export default {
           const day = parseInt(r.day, 10), seconds = parseInt(r.seconds, 10), hints = parseInt(r.hints, 10) || 0;
           if (!["sudoku", "dots", "trail"].includes(r.puzzle) || !(day >= 0 && day < 100000) || !(seconds > 0 && seconds < 86400)) return fail(400, "bad result");
           const saved = await box(env, "a:" + addr).fetch("https://box/result-add", { method: "POST", body: JSON.stringify({ day, puzzle: r.puzzle, s: seconds, h: hints }) });
+          if (saved.status === 200) await tally(env, "result", "result." + r.puzzle);
           // First in a family to finish it today: the rest hear about it (after the reply).
           const fams = (Array.isArray(r.fams) ? r.fams : []).map((c) => String(c).toUpperCase()).filter((c) => CODE.test(c)).slice(0, 5);
           if (saved.status === 200 && fams.length) {
@@ -167,11 +175,12 @@ export default {
           for (const a of linked) await box(env, "a:" + a).fetch("https://box/alias-set", { method: "POST", body: JSON.stringify({ code, addrs: linked.filter((x) => x !== a) }) });
           if (parts[2] === "leave") { const addr = String((JSON.parse(body) || {}).addr || "").toUpperCase(); if (ADDRESS.test(addr)) await box(env, "a:" + addr).fetch("https://box/alias-set", { method: "POST", body: JSON.stringify({ code, addrs: [] }) }); }
           // Joining again from a device that's already in (the same person, same name) tells nobody.
-          if (parts[2] === "join" && !f.rejoined) { const b = JSON.parse(body) || {}; await notifyJoin(env, f, cleanName(b.name), String(b.addr || "").toUpperCase(), linked.length); }
+          if (parts[2] === "join" && !f.rejoined) { const b = JSON.parse(body) || {}; await notifyJoin(env, f, cleanName(b.name), String(b.addr || "").toUpperCase(), linked.length); await tally(env, "family.joined"); }
           delete f.linked; delete f.rejoined;
           return json(f);
         }
       }
+      if (parts[0] === "stats" && parts.length === 1 && request.method === "GET") return await box(env, "stats").fetch("https://box/stat-get?days=" + (parseInt(url.searchParams.get("days"), 10) || 14));
       if (parts.length === 0) return json({ ok: true, what: "That Last Page: homework by code" });
       return fail(404, "nothing here");
     } catch (e) {
@@ -217,6 +226,7 @@ async function createHomework(request, env) {
   hw.at = Date.now();
   await box(env, "h:" + code).fetch("https://box/put", { method: "POST", body: JSON.stringify(hw) });
   if (hw.ta) await deliver(env, hw.ta, hw);
+  await tally(env, "test.sent");
   return json({ code });
 }
 
@@ -281,6 +291,7 @@ async function createRoom(request, env) {
   if (!code) return fail(503, "try again");
   const room = env.ROOM.get(env.ROOM.idFromName(code));
   await room.fetch("https://room/create", { method: "POST", body: JSON.stringify({ code, game: body.game, players, host }) });
+  await tally(env, "room.made", "room.made." + body.game);
   return json({ code });
 }
 
@@ -326,6 +337,7 @@ async function createFamily(request, env) {
   if (!code) return fail(503, "try again");
   const family = { code, name, members: [{ ...member, at: Date.now() }], at: Date.now() };
   await box(env, "f:" + code).fetch("https://box/family-put", { method: "POST", body: JSON.stringify(family) });
+  await tally(env, "family.made");
   return json(family);
 }
 
@@ -539,6 +551,18 @@ export class Box {
   async fetch(request) {
     const url = new URL(request.url);
     const op = url.pathname;
+    if (op === "/stat-add") {
+      const { day, what } = await request.json();
+      const key = "d:" + day, counts = (await this.storage.get(key)) || {};
+      for (const w of what || []) counts[w] = (counts[w] || 0) + 1;
+      await this.storage.put(key, counts);
+      return json({ ok: true });
+    }
+    if (op === "/stat-get") {
+      const days = Math.min(Math.max(parseInt(url.searchParams.get("days"), 10) || 14, 1), 90), today = indiaDay(), out = {};
+      for (let d = today - days + 1; d <= today; d++) { const c = await this.storage.get("d:" + d); if (c) out[d] = c; }
+      return json({ today, days: out });
+    }
     if (op === "/get") {
       const hw = await this.storage.get("hw");
       return hw ? json(hw) : fail(404, "no such code");
@@ -675,7 +699,7 @@ export class Box {
 ///                  { t: "log", msgs: [{ seq, from, m }] }   (replay after "since")
 ///                  { t: "gone", label }
 export class Room {
-  constructor(state) { this.state = state; this.storage = state.storage; }
+  constructor(state, env) { this.state = state; this.storage = state.storage; this.env = env; }
 
   async meta() { return this.storage.get("meta"); }
 
@@ -716,6 +740,7 @@ export class Room {
       meta.members.push(member);
       meta.at = Date.now();
       await this.storage.put("meta", meta);
+      if (meta.members.length === 2) await tally(this.env, "room.joined", "room.joined." + meta.game);   // someone came in on the invite
     }
     const pair = new WebSocketPair();
     const [client, server] = [pair[0], pair[1]];
@@ -765,6 +790,7 @@ export class Room {
       await this.storage.put("log", log);
       await this.storage.put("meta", meta);
       await this.storage.setAlarm(Date.now() + ROOM_HOURS * 3600e3);
+      if (meta.seq === 1) await tally(this.env, "room.played", "room.played." + meta.game);   // the first move: a game actually started
       this.broadcast({ t: "msg", seq: entry.seq, from: a.label, m: f.m }, a.id);
       ws.send(JSON.stringify({ t: "ack", seq: entry.seq }));
     }

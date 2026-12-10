@@ -7,6 +7,7 @@
 #   ./peek test   ABC123        a test paper by code
 #   ./peek devices ME-DUHP      push targets behind an address (no token values)
 #   ./peek day                  today's day number
+#   ./peek stats [days]         daily counts: rooms made / joined / played, families, tests, puzzle results
 # Live logs instead: `wrangler tail` (from this folder) streams every request as it happens.
 API=${API:-https://lastpage-api.akkikhanna.workers.dev}
 day() { python3 -c 'import datetime; print((datetime.date.today()-datetime.date(2026,11,1)).days)'; }
@@ -30,5 +31,15 @@ for m in b["members"]:
   test)   curl -s "$API/h/$2" | pretty ;;
   devices) curl -s "$API/a/$2/devices" | pretty ;;   # push targets (prod / sandbox / web) and linked devices
   day)    day ;;
+  stats)  curl -s "$API/stats?days=${2:-14}" | python3 -c '
+import sys, json, datetime; d = json.load(sys.stdin)
+cols = ["room.made", "room.joined", "room.played", "family.made", "family.joined", "test.sent", "result"]
+print("day        " + "  ".join(c.ljust(13) for c in cols))
+tot = {}
+for day, c in sorted(d["days"].items(), key=lambda x: int(x[0])):
+    date = datetime.date(2026, 11, 1) + datetime.timedelta(days=int(day))
+    print(date.strftime("%a %d %b") + " " + "  ".join(str(c.get(k, 0)).ljust(13) for k in cols))
+    for k, v in c.items(): tot[k] = tot.get(k, 0) + v
+print("by game:", ", ".join("%s %d" % (k, v) for k, v in sorted(tot.items()) if k.count(".") == 2 or k.startswith("result.")) or "none yet")' ;;
   *)      sed -n '2,10p' "$0" ;;
 esac
