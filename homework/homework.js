@@ -285,7 +285,7 @@
   function renderSettings() {
     const all = families();
     const row = (key, title, extra = "") => `<button class="mode" data-dialog="${key}" ${extra}><span><strong>${title}</strong></span><span class="arrow" aria-hidden="true">→</span></button>`;
-    $("settingsList").innerHTML = row("address", "My address") + row("join", "Join a family") + row("start", all.length ? "Start another family" : "Start a family")
+    $("settingsList").innerHTML = row("address", "My address") + row("join", "Join a family") + row("start", all.length ? "Create another family group" : "Create a family group")
       + all.map((f) => `<button class="mode" data-leave="${f.code}"><span><strong>Leave ${esc(f.name)}</strong></span><span class="arrow" aria-hidden="true">→</span></button>`).join("");
   }
   document.addEventListener("click", async (e) => {

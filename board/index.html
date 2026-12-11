@@ -69,7 +69,7 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
       <p class="board-note">Today's puzzle times side by side, who's winning the week, and games and challenges sent to each other by name.</p>
       <div class="dialog-actions">
         <a class="button primary" href="/homework/#join">Join with a code</a>
-        <a class="button" href="/homework/#start">Start a family</a>
+        <a class="button" href="/homework/#start">Create a family group</a>
       </div>
     </section>
     <section class="board-play" aria-labelledby="board-play-title">
@@ -155,7 +155,7 @@ document.write('<plaintext style="display:none">')/* the rest of the old page ne
     const link = (href, title) => `<a class="mode" href="${href}"><span><strong>${title}</strong></span><span class="arrow" aria-hidden="true">→</span></a>`;
     $("settingsList").innerHTML = (f ? row(`data-dialog="invite"`, `Invite someone to ${esc(f.name)}`) : "")
       + row(`data-dialog="address"`, "My address")
-      + link("/homework/#join", "Join a family") + link("/homework/#start", all.length ? "Start another family" : "Start a family")
+      + link("/homework/#join", "Join a family") + link("/homework/#start", all.length ? "Create another family group" : "Create a family group")
       + (f && all.some((x) => x.code === f.code) ? row(`data-leave="${f.code}"`, `Leave ${esc(f.name)}`) : "")
       // Someone's name or words not OK: tell us, with the family's code filled in.
       + link(`mailto:hello@thatlastpage.app?subject=${encodeURIComponent("Report a problem in That Last Page")}&body=${encodeURIComponent("What happened, and who (their name as shown):\n\n\n" + (f ? "Family code: " + f.code : ""))}`, "Report a problem");
