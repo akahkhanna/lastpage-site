@@ -185,7 +185,7 @@ Riya   Russia Rabbit Ring</span>`;
   async function flip() {
     if (flipping) return; flipping = true;
     const page = (Math.floor(Math.random() * 100) + 1) * 2;
-    await Book.riffle(app);
+    await Book.riffle(app, page);
     if (post.q) post.q.push(page); else post.p.push(page);
     lastPage = page; flipping = false; render();
   }

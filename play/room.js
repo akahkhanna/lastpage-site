@@ -180,7 +180,7 @@
       const page = (Math.floor(Math.random() * 100) + 1) * 2;
       c.send({ page: { _0: page } });
       if (q) q.push(page); else p.push(page);
-      await Book.riffle(el);
+      await Book.riffle(el, page);
       lastPage = page; flipping = false; render();
     }
     function land(page) { if (q) q.push(page); else p.push(page); lastPage = page; startChase(); render(); }
