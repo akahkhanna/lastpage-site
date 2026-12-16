@@ -1,0 +1,38 @@
+// Two small things for the installed app (Android, or "Add to home screen"):
+//  - opened from the home screen, the header goes back to the last page (/app/), not the website's list;
+//  - in a browser that can install it (Chrome on Android), the games list and family board offer to.
+(function () {
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+  if (installed) {
+    const swap = () => document.querySelectorAll(".site-header a.wordmark, .site-nav a[href$='/games/'], .page-footer a[href$='/games/']").forEach((a) => {
+      a.href = "/app/";
+      if (!a.classList.contains("wordmark")) a.textContent = "Last page";
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swap); else swap();
+    return;
+  }
+
+  // Only where it can't get in the way of a game.
+  const here = location.pathname;
+  if (here !== "/games/" && here !== "/" && here !== "/board/") return;
+  const NO = "lp.install.no";
+  try { if (Date.now() - (+localStorage.getItem(NO) || 0) < 14 * 86400000) return; } catch {}
+
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    const main = document.querySelector("main .content, main .wrap, main");
+    if (!main) return;
+    const p = document.createElement("p");
+    p.className = "install-line";
+    p.innerHTML = '<button type="button" class="text-button" data-add>Put That Last Page on your home screen <span aria-hidden="true">→</span></button>'
+      + ' <button type="button" class="install-no" data-no aria-label="Not now">×</button>';
+    main.prepend(p);
+    p.querySelector("[data-add]").addEventListener("click", async () => {
+      p.remove();
+      e.prompt();
+      try { const c = await e.userChoice; if (c.outcome !== "accepted") localStorage.setItem(NO, String(Date.now())); } catch {}
+    });
+    p.querySelector("[data-no]").addEventListener("click", () => { p.remove(); try { localStorage.setItem(NO, String(Date.now())); } catch {} });
+  });
+})();

@@ -345,3 +345,7 @@ button.small { background:none; border:0; padding:0; color:var(--red); font-weig
 .about p, .about li { margin: 0 0 12px; line-height: 1.55 }
 .about ul { padding-left: 20px; margin: 0 0 12px }
 .page-heading h1.long { font-size: clamp(36px, 5.4vw, 58px); max-width: 15em }
+
+/* "Put That Last Page on your home screen →" (Chrome on Android, from installed.js) */
+.install-line { display:flex; align-items:center; gap:10px; margin:0 0 14px; padding:8px 12px; background:#fffdf8; border:1px dashed #c9b9a0; border-radius:8px }
+.install-line .install-no { margin-left:auto; min-width:36px; min-height:36px; background:none; border:0; color:var(--muted); font-size:22px; cursor:pointer }

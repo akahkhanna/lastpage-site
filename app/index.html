@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>That Last Page</title>
+<!-- The home of the installed app (Android, or "Add to home screen"): the iPhone app's last page.
+     Search engines get /games/ instead. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thatlastpage.app/">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="theme-color" content="#fbf8f0">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+<link rel="stylesheet" href="/app/app.css">
+<script src="/va.js"></script>
+<script defer src="/installed.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main class="page">
+  <div class="top">
+    <span class="brand">That Last Page</span>
+    <a class="pencil small" href="/help/">help</a>
+  </div>
+
+  <p class="hint blue">tap a game to play ✎</p>
+  <h1 class="rough">ROUGH WORK</h1>
+
+  <div class="doodles" id="doodles">
+    <a class="doodle xo" href="/noughts-and-crosses/" aria-label="Play noughts &amp; crosses">
+      <span class="grid" aria-hidden="true"><i class="r">×</i><i>○</i><i></i><i></i><i class="r">×</i><i>○</i><i></i><i></i><i class="r">×</i></span>
+    </a>
+    <a class="doodle flames" href="/flames/" aria-label="Play FLAMES">
+      <span class="names blue" id="flamesNames">RAHUL + PRIYA</span>
+      <span class="letters" aria-hidden="true"><s>F</s><s>L</s><s>A</s><b>M</b><s>E</s><s>S</s></span>
+    </a>
+    <a class="doodle cricket" href="/book-cricket/" aria-label="Play book cricket">
+      <span class="stamp red">86 not out!!</span>
+      <span class="pencil small">book cricket</span>
+    </a>
+    <a class="doodle boxes" href="/dots-and-boxes/" aria-label="Play dots &amp; boxes">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="10" y="10" width="26" height="26" fill="#e7c9c4"/>
+        <g stroke="#2b4c8c" stroke-width="2.5" stroke-linecap="round">
+          <path d="M10 10H36M10 10V36M36 10V36M10 36H36M36 10H62M62 36V62M36 62H62M88 10V36"/>
+        </g>
+        <g fill="#262e43"><circle cx="10" cy="10" r="3"/><circle cx="36" cy="10" r="3"/><circle cx="62" cy="10" r="3"/><circle cx="88" cy="10" r="3"/>
+          <circle cx="10" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="62" cy="36" r="3"/><circle cx="88" cy="36" r="3"/>
+          <circle cx="10" cy="62" r="3"/><circle cx="36" cy="62" r="3"/><circle cx="62" cy="62" r="3"/><circle cx="88" cy="62" r="3"/></g>
+        <text x="23" y="28" text-anchor="middle" font-size="15" fill="#b3261e" font-family="Caveat">A</text>
+      </svg>
+    </a>
+    <a class="doodle hang" href="/bollywood-hangman/" aria-label="Play hangman">
+      <svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="#262e43" stroke-width="2.5" stroke-linecap="round">
+        <path d="M8 74H44M18 74V8H50V18"/><circle cx="50" cy="25" r="7"/><path d="M50 32V52M50 38L41 46M50 38L59 46M50 52L43 64M50 52L57 64"/>
+      </svg>
+      <span class="blue word">_ A _ _ A _</span>
+    </a>
+    <a class="doodle npat blue" href="/name-place-animal-thing/">name place animal thing →</a>
+  </div>
+
+  <a class="more blue" href="/games/">more games →</a>
+
+  <a class="family blue" id="familyLink" href="/homework/#start">create a family group →</a>
+
+  <section class="puzzles" id="puzzles" aria-labelledby="puzzlesTitle">
+    <h2 id="puzzlesTitle" class="red">today’s puzzles</h2>
+    <a class="blue" href="/test/sudoku.html" data-key="lp.minisudoku." data-title="mini sudoku"></a>
+    <a class="blue" href="/test/dots.html" data-key="lp.dots." data-title="dot to dot"></a>
+    <a class="blue" href="/test/trail.html" data-key="lp.trail." data-title="word trail"></a>
+  </section>
+
+  <p class="doodle-words pencil" aria-hidden="true">friends 4ever · bored!!</p>
+
+  <footer class="foot pencil small">
+    <a href="/board/">family board</a> · <a href="/homework/">my groups and invites</a> · <button type="button" id="tourAgain">show the tour again</button>
+    <br><a href="/privacy.html">privacy</a>
+  </footer>
+</main>
+
+<div class="tour" id="tour" hidden>
+  <div class="ring" id="ring"></div>
+  <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="tourText">
+    <p class="count pencil small" id="tourCount"></p>
+    <p id="tourText"></p>
+    <div class="row">
+      <button type="button" class="pencil" id="tourSkip">skip</button>
+      <button type="button" class="red" id="tourAction" hidden></button>
+      <button type="button" class="blue" id="tourNext">next →</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app/app.js"></script>
+</body>
+</html>
