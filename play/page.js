@@ -38,7 +38,7 @@ Riya   Russia Rabbit Ring</span>`;
     document.getElementById("title").textContent = "Play a friend";
     document.title = "Play a friend · That Last Page";
     app.innerHTML = `${broken ? '<p class="status" style="color:var(--red)">That link looks broken. Ask for it again, or start a new game:</p>' : ""}
-      <p><a class="button primary" href="/games/">Pick a game <span aria-hidden="true">→</span></a> <span class="note">play the computer, or challenge a friend</span></p>
+      <p><a class="button primary" href="/games/">Pick a game <span aria-hidden="true">→</span></a> <span class="note">play the computer, or a friend</span></p>
       <p class="status">Or take turns: make your move and send the link.</p>
       <p><label>Your name<br><input autocomplete="off" autocorrect="off" spellcheck="false" data-form-type="other" class="name" id="nm" value="${esc(myName)}" maxlength="20" placeholder="your name"></label></p>
       <button class="go" data-g="nc">Noughts & crosses →</button>
@@ -256,7 +256,7 @@ Riya   Russia Rabbit Ring</span>`;
   // A tile on the games page opens here with ?g=<game>, so the game is never asked for twice.
   const INFO = {
     noughtsCrosses: { title: "Noughts & crosses", rule: "Three in a row before they do.", solo: true, turns: "nc", art: "crosses" },
-    bookCricket: { title: "Book cricket", rule: "Open the book anywhere: the last digit of the page is your runs. 0 is out.", solo: true, turns: "bc", art: "cricket" },
+    bookCricket: { title: "Book cricket", rule: "Open the book anywhere: the last digit of the left page is your runs. 0 is out, 8 is a no ball (1 run, bowl again).", solo: true, turns: "bc", art: "cricket" },
     dotsBoxes: { title: "Dots & boxes", rule: "Join two dots. Close a box and you go again.", solo: true, art: "boxes" },
     hangman: { title: "Hangman & films", rule: "Guess it letter by letter: a word, or a Bollywood or Hollywood film.", solo: true, word: true, art: "hang" },
     namePlace: { title: "Name Place Animal Thing", rule: "One letter, everyone writes at once. 2 to 8 players.", players: true, art: "npat" },
@@ -281,9 +281,9 @@ Riya   Russia Rabbit Ring</span>`;
             <input data-form-type="other" id="liveName" maxlength="20" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" value="${esc(myName)}" placeholder="your name" required>
             <div class="mode-grid live-games">
               ${G.solo ? action("solo", "Play against the computer", "Right here, on your own.") : ""}
-              ${action("live", "Challenge a friend", "Send them a link on WhatsApp. They play in any browser, no app needed.",
+              ${action("live", "Play a friend live", "Send a link on WhatsApp and play together now. Any browser, no app needed.",
                 G.players ? ` <small>with <select id="npl" aria-label="players">${[2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}">${n} players</option>`).join("")}</select></small>` : "")}
-              ${G.turns ? action("turns", "Take turns by link", "Make your move and send it. They reply whenever.") : ""}
+              ${G.turns ? action("turns", "Challenge a friend anytime", "Make your move and send it. They reply whenever they can.") : ""}
               ${G.word ? action("link", "Send a word by link", "Write a word or film; they guess it from the link.") : ""}
             </div>
           </form>

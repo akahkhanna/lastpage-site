@@ -55,7 +55,7 @@
       ${leaves}
       <span class="tb-front-cover" style="animation-duration:${COVER}ms"><b>SCIENCE</b><i></i><small>Class VII</small></span>`;
     // Fit the narrowest phones.
-    const scale = Math.min(1, (row.clientWidth || 320) / 316);
+    const scale = Math.min(1.25, (row.clientWidth || 320) / 316);
     book.style.setProperty("--s", scale);
     row.classList.add("tb-row-open");
     row.append(book);

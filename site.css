@@ -197,7 +197,7 @@ code { font-family:"Courier New",monospace; font-weight:700 }
 .live-art[data-game="hang"] [data-for="hang"],.live-art[data-game="npat"] [data-for="npat"] { display:block }
 .live-art .live-pic { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-6deg) scale(1.6) }
 .live-art[data-game="boxes"] { color:#2f4f45 } .live-art[data-game="hang"] { color:#4a4030 } .live-art[data-game="npat"] { color:#6b4a2b }
-.live-art .npat-note { transform:translate(-50%,-50%) rotate(-6deg) scale(1.35) }
+.live-art .npat-note { transform:translate(-50%,-50%) rotate(-6deg) scale(1.05) }
 .live-footer { margin-top:13px }
 .mode-link { text-decoration:none }
 @media (max-width:760px) {
