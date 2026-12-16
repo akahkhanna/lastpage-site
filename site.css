@@ -349,3 +349,6 @@ button.small { background:none; border:0; padding:0; color:var(--red); font-weig
 /* "Put That Last Page on your home screen →" (Chrome on Android, from installed.js) */
 .install-line { display:flex; align-items:center; gap:10px; margin:0 0 14px; padding:8px 12px; background:#fffdf8; border:1px dashed #c9b9a0; border-radius:8px }
 .install-line .install-no { margin-left:auto; min-width:36px; min-height:36px; background:none; border:0; color:var(--muted); font-size:22px; cursor:pointer }
+
+/* In the installed app (installed.js): no write-up for Google under the games, no links to the iPhone app. */
+.installed .about, .installed a[href*="apps.apple.com"] { display:none }

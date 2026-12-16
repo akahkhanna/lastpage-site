@@ -30,10 +30,18 @@
     else { a.textContent = "create a family group →"; a.href = "/homework/#start"; }
   }
 
+  // "more games →": every game on a sheet over the page, like the app (the website's list stays the fallback).
+  const sheet = $("gamesSheet");
+  if (sheet.showModal) {
+    $("moreGames").addEventListener("click", (e) => { e.preventDefault(); sheet.showModal(); });
+    $("putAway").addEventListener("click", () => sheet.close());
+    sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });   // the wash around it
+  }
+
   function refresh() { puzzles(); familyLink(); }
   refresh();
   // Coming back from a game or a puzzle (the page may come back from the cache as it was).
-  addEventListener("pageshow", refresh);
+  addEventListener("pageshow", () => { if (sheet.open) sheet.close(); refresh(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 
   // ---------- the tour: three steps, the same words as the app ----------

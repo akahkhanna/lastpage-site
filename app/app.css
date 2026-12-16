@@ -56,6 +56,19 @@ button { font:inherit; color:inherit; background:none; border:0; padding:0; curs
 .foot { margin-top:22px; line-height:28px }
 .foot a, .foot button { text-decoration:underline; text-underline-offset:3px; color:var(--pencil) }
 
+/* "more games": every game on a sheet of the same paper. */
+.sheet { width:min(420px,calc(100% - 32px)); max-height:calc(100dvh - 40px); padding:8px 22px 18px; border:0; border-radius:6px; color:var(--ink);
+  background:var(--paper) repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line)) 0 4px;
+  box-shadow:0 14px 40px #0007; transform:rotate(-.5deg) }
+.sheet::backdrop { background:#1c1f2a99 }
+.sheet[open] { display:flex; flex-direction:column }
+.sheet-top { display:flex; justify-content:space-between; align-items:baseline }
+.sheet h2 { margin:0; font:700 24px/40px Kalam,cursive }
+.sheet button { font:700 20px/40px Caveat,cursive; min-height:44px }
+.sheet a { font:700 25px/40px Caveat,cursive }
+.sheet a::after { content:" →" }
+.sheet-sub { margin:10px 0 0 }
+
 /* The tour: everything washed out except the ring, and a paper card. */
 .tour { position:fixed; inset:0; z-index:10 }
 .ring { position:fixed; border:3px solid var(--red); border-radius:16px; box-shadow:0 0 0 200vmax #1c1f2ab8; transition:all .3s; pointer-events:none }

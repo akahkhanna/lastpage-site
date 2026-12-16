@@ -51,7 +51,7 @@
         <text x="23" y="28" text-anchor="middle" font-size="15" fill="#b3261e" font-family="Caveat">A</text>
       </svg>
     </a>
-    <a class="doodle hang" href="/bollywood-hangman/" aria-label="Play hangman">
+    <a class="doodle hang" href="/hangman-online/" aria-label="Play hangman">
       <svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="#262e43" stroke-width="2.5" stroke-linecap="round">
         <path d="M8 74H44M18 74V8H50V18"/><circle cx="50" cy="25" r="7"/><path d="M50 32V52M50 38L41 46M50 38L59 46M50 52L43 64M50 52L57 64"/>
       </svg>
@@ -60,7 +60,7 @@
     <a class="doodle npat blue" href="/name-place-animal-thing/">name place animal thing →</a>
   </div>
 
-  <a class="more blue" href="/games/">more games →</a>
+  <a class="more blue" id="moreGames" href="/games/">more games →</a>
 
   <a class="family blue" id="familyLink" href="/homework/#start">create a family group →</a>
 
@@ -78,6 +78,22 @@
     <br><a href="/privacy.html">privacy</a>
   </footer>
 </main>
+
+<dialog class="sheet" id="gamesSheet" aria-labelledby="gamesTitle">
+  <div class="sheet-top"><h2 id="gamesTitle" class="red">every game</h2><button type="button" class="pencil" id="putAway">✕ put away</button></div>
+  <a class="blue" href="/noughts-and-crosses/">noughts &amp; crosses</a>
+  <a class="blue" href="/flames/">FLAMES</a>
+  <a class="blue" href="/book-cricket/">book cricket</a>
+  <a class="blue" href="/dots-and-boxes/">dots &amp; boxes</a>
+  <a class="blue" href="/hangman-online/">hangman</a>
+  <a class="blue" href="/bollywood-hangman/">Bollywood</a>
+  <a class="blue" href="/hollywood-hangman/">Hollywood</a>
+  <a class="blue" href="/name-place-animal-thing/">name place animal thing</a>
+  <p class="pencil small sheet-sub">today’s puzzles</p>
+  <a class="blue" href="/test/sudoku.html">mini sudoku</a>
+  <a class="blue" href="/test/dots.html">dot to dot</a>
+  <a class="blue" href="/test/trail.html">word trail</a>
+</dialog>
 
 <div class="tour" id="tour" hidden>
   <div class="ring" id="ring"></div>

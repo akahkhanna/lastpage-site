@@ -5,6 +5,8 @@
   const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 
   if (installed) {
+    // Game pages without the website bits: the write-up for Google underneath, and links to the iPhone app.
+    document.documentElement.classList.add("installed");
     const swap = () => document.querySelectorAll(".site-header a.wordmark, .site-nav a[href$='/games/'], .page-footer a[href$='/games/']").forEach((a) => {
       a.href = "/app/";
       if (!a.classList.contains("wordmark")) a.textContent = "Last page";
