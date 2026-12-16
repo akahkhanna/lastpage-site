@@ -304,15 +304,21 @@ async function inviteToRoom(request, env, code, room) {
   const r = await room.fetch("https://room/");
   if (r.status !== 200) return fail(404, "no such room");
   const info = await r.json();
-  const from = cleanName(body.from) || "Someone";
-  const entry = { kind: "room", code, stage: "set", from, game: info.game, at: Date.now() };
+  const devices = await callToRoom(env, addr, code, info.game, cleanName(body.from) || "Someone");
+  return json({ ok: true, devices });
+}
+/// "RAHUL wants to play noughts & crosses ✏️ tap to join them": into the address's inbox, and a buzz
+/// on every phone or browser it has. Used for invites, and for telling a host who's gone away
+/// that their friend has arrived (Room.join).
+async function callToRoom(env, addr, code, game, from) {
+  const entry = { kind: "room", code, stage: "set", from, game, at: Date.now() };
   const tokens = await inboxAll(env, addr, entry);
-  const title = `${from} wants to play ${GAME_NAMES[info.game] || "a game"} ✏️`;
+  const title = `${from} wants to play ${GAME_NAMES[game] || "a game"} ✏️`;
   for (const t of tokens) {
-    const status = await pushAPNs(env, t, { aps: { alert: { title, body: "tap to join them" }, sound: "default" }, room: code, game: info.game });
+    const status = await pushAPNs(env, t, { aps: { alert: { title, body: "tap to join them" }, sound: "default" }, room: code, game });
     if (status === 410 || status === 400 || status === 404) await box(env, "a:" + t.addr).fetch("https://box/token-drop", { method: "POST", body: JSON.stringify([t.token]) });
   }
-  return json({ ok: true, devices: tokens.length });
+  return tokens.length;
 }
 const GAME_NAMES = { bookCricket: "book cricket", noughtsCrosses: "noughts & crosses", dotsBoxes: "dots & boxes", hangman: "hangman", bollywood: "Bollywood", hollywood: "Hollywood", namePlace: "name place animal thing" };
 function cleanMember(m) {
@@ -741,6 +747,11 @@ export class Room {
       meta.at = Date.now();
       await this.storage.put("meta", meta);
       if (meta.members.length === 2) await tally(this.env, "room.joined", "room.joined." + meta.game);   // someone came in on the invite
+      // The host made the room, sent the link and went away (friends don't always open it straight
+      // away): tell them their friend is here, so they can come back and play. Once per newcomer.
+      if (id !== meta.hostID && !this.isHere(meta.hostID) && ADDRESS.test(meta.hostID)) {
+        try { await callToRoom(this.env, meta.hostID, meta.code, meta.game, member.label); } catch (e) { console.log("host call failed", String(e)); }
+      }
     }
     const pair = new WebSocketPair();
     const [client, server] = [pair[0], pair[1]];
