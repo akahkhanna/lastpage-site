@@ -21,3 +21,28 @@ input.name, .content input { width: 220px; display: inline-block; }
 #app > p, #app > div { margin: 0 0 10px; }
 #app button.go { display: inline-block; margin: 4px 16px 4px 0; }
 .word { font: 700 24px/1 var(--display); letter-spacing: .2em; }
+
+/* Book cricket's book (book.js): open flat, the left page is the one that counts; on a flip,
+   pages turn over round the spine from right to left. */
+.bk-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:10px }
+.book3d { position:relative; display:inline-flex; width:200px; height:120px; perspective:700px; cursor:pointer; transform:rotate(-2deg);
+  filter:drop-shadow(4px 5px 0 #79573032); -webkit-tap-highlight-color:transparent; outline-offset:6px }
+.book3d:active { transform:rotate(-2deg) scale(.97) }
+.bk-page { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#fff5d9;
+  border:1px solid #806444; background-image:repeating-linear-gradient(transparent 0 13px,#c9b48a55 13px 14px) }
+.bk-left { border-radius:7px 0 0 7px; border-right:0; box-shadow:inset -10px 0 12px -8px #6b4f2a55 }
+.bk-right { border-radius:0 7px 7px 0; box-shadow:inset 10px 0 12px -8px #6b4f2a55 }
+.bk-page small { font:11px var(--display); color:var(--muted) }
+.bk-left b { font:italic 700 32px/40px var(--display); color:var(--red) }
+.bk-right b { font:italic 700 22px/40px var(--display); color:#a8957a }
+.bk-leaves { position:absolute; inset:0 0 0 50%; transform-style:preserve-3d; pointer-events:none }
+.bk-leaf { position:absolute; inset:0; transform-origin:left center; border:1px solid #806444; border-radius:0 7px 7px 0;
+  background:#fffaf0 repeating-linear-gradient(transparent 0 13px,#c9b48a44 13px 14px);
+  animation-name:bk-turn; animation-timing-function:cubic-bezier(.45,.05,.4,1); animation-fill-mode:both; backface-visibility:visible }
+@keyframes bk-turn {
+  0%   { transform:rotateY(0deg); filter:brightness(1) }
+  50%  { transform:rotateY(-90deg); filter:brightness(.82) }
+  100% { transform:rotateY(-180deg); filter:brightness(.95); opacity:0 }
+}
+.book3d.riffling .bk-page b { filter:blur(1.2px) }
+@media (max-width:380px) { .book3d { width:172px; height:108px } }

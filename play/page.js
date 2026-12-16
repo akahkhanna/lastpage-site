@@ -155,8 +155,7 @@ Riya   Russia Rabbit Ring</span>`;
       html += `<p class="note">${chase ? `${esc(t1)} need ${Math.max(target - chase.runs, 0)} off ${18 - chase.legal}` : `${esc(t0)} batting`}</p>`;
       if (myInnings) {
         const call = lastPage == null ? "" : { W: "OUT!!", nb: "no ball! +1", 6: "6!! SIXER", 4: "4!! FOUR" }[P.ball(lastPage)] ?? P.ball(lastPage);
-        html += `<div><span class="page" id="flip" role="button" aria-label="flip the book"><small>Page No.</small><b id="pg">${lastPage ?? "?"}</b></span>
-          <span class="call">${call}</span><p class="note">tap the book to flip ↻</p></div>`;
+        html += `<div class="bk-row">${Book.html(lastPage)}<span class="call">${call}</span></div><p class="note">tap the book to flip ↻</p>`;
       } else {
         html += `<p class="note">${esc(curTeam)} bats on their phone…</p>`;
       }
@@ -178,7 +177,7 @@ Riya   Russia Rabbit Ring</span>`;
     }
     app.innerHTML = html;
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.addEventListener("click", f); };
-    on("flip", flip);
+    Book.onFlip(app, flip);
     on("bat", () => { post.q = []; lastPage = null; render(); });
     on("new", () => { post = { g: "bc", n: [myName, post.n[1 - me]], p: [] }; me = 0; opened = JSON.parse(JSON.stringify(post)); lastPage = null; render(); });
     on("send", () => send(chase && chase.over ? `Book cricket: ${result} 🏏` : `Book cricket: ${t0} made ${first.runs}/${first.wickets}. Can you chase ${target}? 🏏`));
@@ -186,8 +185,7 @@ Riya   Russia Rabbit Ring</span>`;
   async function flip() {
     if (flipping) return; flipping = true;
     const page = (Math.floor(Math.random() * 100) + 1) * 2;
-    const pg = document.getElementById("pg");
-    for (let i = 0; i < 7 && pg; i++) { pg.textContent = (Math.floor(Math.random() * 100) + 1) * 2; await new Promise((r) => setTimeout(r, 60)); }
+    await Book.riffle(app);
     if (post.q) post.q.push(page); else post.p.push(page);
     lastPage = page; flipping = false; render();
   }
