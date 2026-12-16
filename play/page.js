@@ -9,6 +9,19 @@
   let me = 0, opened = null, sentNote = "";
   // On a game's own page (/book-cricket/ …) the game is on the <body>; the old /play/?g=… still works.
   const pageGame = document.body.dataset.game || null;
+  // The drawing beside the start screen: one per game (data-game on .live-art picks which shows).
+  const ART = `<span class="live-grid" data-for="crosses"><span class="xo"><span class="x">×</span><span></span><span>○</span><span></span><span class="x">×</span><span></span><span>○</span><span></span><span></span></span></span>
+          <span class="book" data-for="cricket"><i><b>42</b></i><i><b>43</b></i></span>
+          <span class="live-pic boxgrid" data-for="boxes"><span class="f"></span><span></span><span></span><span></span><span class="f"></span><span></span><span></span><span></span><span></span></span>
+          <span class="live-pic gallows" data-for="hang">  ┌──┐
+  │  o
+  │ /|\\
+  │ / \\
+ ─┴─</span>
+          <span class="live-pic npat-note" data-for="npat">NAME   PLACE  ANIMAL THING
+Rahul  Ranchi Rat    Radio
+Riya   Russia Rabbit Ring</span>`;
+  const ART_FOR = { noughtsCrosses: "crosses", bookCricket: "cricket", dotsBoxes: "boxes", hangman: "hang", bollywood: "hang", hollywood: "hang", namePlace: "npat" };
   const PATHS = { noughtsCrosses: "/noughts-and-crosses/", bookCricket: "/book-cricket/", dotsBoxes: "/dots-and-boxes/",
     hangman: "/bollywood-hangman/", namePlace: "/name-place-animal-thing/" };
 
@@ -25,7 +38,7 @@
     document.getElementById("title").textContent = "Play a friend";
     document.title = "Play a friend · That Last Page";
     app.innerHTML = `${broken ? '<p class="status" style="color:var(--red)">That link looks broken. Ask for it again, or start a new game:</p>' : ""}
-      <p><a class="button primary" href="/games/">Pick a game <span aria-hidden="true">→</span></a> <span class="note">play the phone, or a friend live</span></p>
+      <p><a class="button primary" href="/games/">Pick a game <span aria-hidden="true">→</span></a> <span class="note">play the computer, or challenge a friend</span></p>
       <p class="status">Or take turns: make your move and send the link.</p>
       <p><label>Your name<br><input autocomplete="off" autocorrect="off" spellcheck="false" data-form-type="other" class="name" id="nm" value="${esc(myName)}" maxlength="20" placeholder="your name"></label></p>
       <button class="go" data-g="nc">Noughts & crosses →</button>
@@ -207,14 +220,13 @@
           <section class="live-state" id="liveWaiting" hidden></section>
         </div>
         <div class="live-art" id="liveArt" data-game="crosses" aria-hidden="true">
-          <span class="live-grid"><span class="xo"><span class="x">×</span><span></span><span>○</span><span></span><span class="x">×</span><span></span><span>○</span><span></span><span></span></span></span>
-          <span class="book"><i><b>42</b></i><i><b>43</b></i></span>
+          ${ART}
         </div>
       </div>`;
     const nameIn = document.getElementById("liveName");
     const takeName = () => { const n = nameIn.value.trim().toUpperCase().slice(0, 20); if (!n) { nameIn.setCustomValidity("Enter your name to join."); nameIn.reportValidity(); return null; } myName = n; localStorage.setItem(NAME_KEY, n); return n; };
     nameIn.addEventListener("input", () => nameIn.setCustomValidity(""));
-    const art = (k) => { document.getElementById("liveArt").dataset.game = k === "bookCricket" ? "cricket" : "crosses"; };
+    const art = (k) => { document.getElementById("liveArt").dataset.game = ART_FOR[k] || "crosses"; };
     if (roomCode) {
       // Which game, and who's there, before asking for a name.
       window.Room.api("GET", "/r/" + roomCode).then((info) => {
@@ -247,9 +259,9 @@
   const INFO = {
     noughtsCrosses: { title: "Noughts & crosses", rule: "Three in a row before they do.", solo: true, turns: "nc", art: "crosses" },
     bookCricket: { title: "Book cricket", rule: "Open the book anywhere: the last digit of the page is your runs. 0 is out.", solo: true, turns: "bc", art: "cricket" },
-    dotsBoxes: { title: "Dots & boxes", rule: "Join two dots. Close a box and you go again.", solo: true, art: "crosses" },
-    hangman: { title: "Hangman & films", rule: "Guess it letter by letter: a word, or a Bollywood or Hollywood film.", solo: true, word: true, art: "crosses" },
-    namePlace: { title: "Name Place Animal Thing", rule: "One letter, everyone writes at once. 2 to 8 players.", players: true, art: "crosses" },
+    dotsBoxes: { title: "Dots & boxes", rule: "Join two dots. Close a box and you go again.", solo: true, art: "boxes" },
+    hangman: { title: "Hangman & films", rule: "Guess it letter by letter: a word, or a Bollywood or Hollywood film.", solo: true, word: true, art: "hang" },
+    namePlace: { title: "Name Place Animal Thing", rule: "One letter, everyone writes at once. 2 to 8 players.", players: true, art: "npat" },
   };
   function gamePage(kind) {
     const G = INFO[kind];
@@ -270,8 +282,8 @@
             <label for="liveName">Your name</label>
             <input data-form-type="other" id="liveName" maxlength="20" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" value="${esc(myName)}" placeholder="your name" required>
             <div class="mode-grid live-games">
-              ${G.solo ? action("solo", "Play the phone", "Right here, on your own.") : ""}
-              ${action("live", "Play a friend, live", "Send them a link. They play in the app or any browser.",
+              ${G.solo ? action("solo", "Play against the computer", "Right here, on your own.") : ""}
+              ${action("live", "Challenge a friend", "Send them a link on WhatsApp. They play in any browser, no app needed.",
                 G.players ? ` <small>with <select id="npl" aria-label="players">${[2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}">${n} players</option>`).join("")}</select></small>` : "")}
               ${G.turns ? action("turns", "Take turns by link", "Make your move and send it. They reply whenever.") : ""}
               ${G.word ? action("link", "Send a word by link", "Write a word or film; they guess it from the link.") : ""}
@@ -280,8 +292,7 @@
           <section class="live-state" id="liveWaiting" hidden></section>
         </div>
         <div class="live-art" id="liveArt" data-game="${G.art}" aria-hidden="true">
-          <span class="live-grid"><span class="xo"><span class="x">×</span><span></span><span>○</span><span></span><span class="x">×</span><span></span><span>○</span><span></span><span></span></span></span>
-          <span class="book"><i><b>42</b></i><i><b>43</b></i></span>
+          ${ART}
         </div>
       </div>`;
     app.querySelectorAll("[data-variant]").forEach((b) => b.addEventListener("click", () => {
@@ -316,7 +327,7 @@
     const T = window.Room.TITLES;
     app.innerHTML = `<a class="live-back" href="${location.pathname}${location.search}"><span aria-hidden="true">←</span> ${esc(INFO[kind] ? INFO[kind].title : "Hangman & films")}</a>
       <h1 style="font-size:clamp(32px,5vw,48px)">${esc(T[kind] || "")}</h1>
-      <p class="live-hint">${esc(name)} vs the phone · <button class="text-button" type="button" id="soloNew">new game</button></p>
+      <p class="live-hint">${esc(name)} vs the computer · <button class="text-button" type="button" id="soloNew">new game</button></p>
       <div id="soloGame"></div>`;
     const go = () => window.Solo.start(document.getElementById("soloGame"), kind, name, go);
     document.getElementById("soloNew").addEventListener("click", go);

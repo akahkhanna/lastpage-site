@@ -231,12 +231,13 @@
     const { code: c } = await api("POST", "/r", { game: gameKind, players, host: { id: myId(), name } });
     const link = `${location.origin}/r/#${c}`;
     const fam = others();
-    const text = `Play ${TITLES[gameKind]} with me on That Last Page ✏️ Tap to join (app or browser):\n${link}`;
-    w.innerHTML = `<h2>Waiting for ${players === 2 ? "another player" : players - 1 + " more players"}</h2>
+    const text = `Play ${TITLES[gameKind]} with me on That Last Page ✏️ Tap the link to join, no app needed:\n${link}`;
+    w.innerHTML = `<h2>Your game is ready!</h2>
       <p class="live-hint">${esc(TITLES[gameKind])} · room <span class="live-code">${esc(c)}</span> · you're ${esc(name)}</p>
       ${fam.length ? `<div class="live-chips"><span class="live-hint">Invite:</span>${fam.map((m) => `<button class="text-button" type="button" data-inv="${esc(m.addr)}">${esc(m.name)}</button>`).join("")}</div>` : ""}
-      <div class="live-actions"><a class="button primary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Send on WhatsApp</a><button class="button" type="button" id="copyLink">Copy the link</button></div>
-      <p class="live-hint" id="rnote">They join in the app or any browser, by link or by name.</p><p class="live-hint" id="pushOffer"></p>${change}`;
+      <div class="live-actions"><a class="button primary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Invite ${players === 2 ? "a friend" : "friends"} on WhatsApp</a><button class="button" type="button" id="copyLink">Copy the link</button></div>
+      <p class="live-hint" id="rnote">The game starts when your ${players === 2 ? "friend joins" : "friends join"}.</p>
+      <p class="live-hint">Not here right now? You can close this: the room stays open for a day. Tap your own link in WhatsApp to come back.</p><p class="live-hint" id="pushOffer"></p>${change}`;
     w.querySelectorAll("[data-inv]").forEach((b) => b.addEventListener("click", async () => { try { await api("POST", `/r/${c}/invite`, { addr: b.dataset.inv, from: name }); b.textContent = b.textContent.replace(/ ✓ asked$/, "") + " ✓ asked"; } catch (e) { alert(e.message); } }));
     if (root.LPPush) root.LPPush.offer(w.querySelector("#pushOffer"));
     const copy = w.querySelector("#copyLink"); if (copy) copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(link); copy.textContent = "Copied"; } catch { prompt("Copy this:", link); } });
@@ -245,7 +246,7 @@
     onReady = () => begin(el);
     onMembers = () => {
       if (started) return;
-      const n = w.querySelector("#rnote"); if (n) n.textContent = members.length > 1 ? `${members.filter((m) => m !== me).join(", ")} here${members.length < playersWanted ? " · waiting for " + (playersWanted - members.length) + " more" : "!"}` : "Waiting for them…";
+      const n = w.querySelector("#rnote"); if (n) n.textContent = members.length > 1 ? `${members.filter((m) => m !== me).join(", ")} here${members.length < playersWanted ? " · waiting for " + (playersWanted - members.length) + " more" : "!"}` : `The game starts when your ${playersWanted === 2 ? "friend joins" : "friends join"}.`;
     };
     connect();
   }

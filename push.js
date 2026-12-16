@@ -133,7 +133,7 @@
   async function offer(box) {
     if (!box || inAppBrowser || !supported || Notification.permission === "denied") return;
     if (await current().catch(() => null)) return;
-    box.innerHTML = `<button class="text-button" type="button">🔔 Turn on notifications, so friends can invite you next time</button>`;
+    box.innerHTML = `<button class="text-button" type="button">🔔 Turn on notifications, to hear when they join</button>`;
     box.querySelector("button").onclick = async () => { await toggle().catch(() => {}); if (on) box.textContent = "🔔 Notifications on."; };
   }
   // Safari clears a site's storage after a week without a visit; asking for it to be kept
