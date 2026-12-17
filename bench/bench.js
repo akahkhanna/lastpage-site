@@ -13,6 +13,16 @@
   const date = `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-1997`;
   const day = d.toLocaleDateString("en-GB", { weekday: "long" });
 
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // The timetable pinned on the wall, today's row ringed in red pen (Sunday: no school).
+  const DAYS = [["Mon", "Eng", "Maths", "Hindi", "Sci", "SST", "Art"], ["Tue", "Maths", "Eng", "Sci", "SST", "Hindi", "P.T."],
+    ["Wed", "Hindi", "Maths", "Eng", "Sci", "Comp.", "Library"], ["Thu", "Sci", "Eng", "Maths", "SST", "Hindi", "Music"],
+    ["Fri", "Maths", "Sci", "Eng", "Hindi", "SST", "Games"], ["Sat", "Eng", "Maths", "G.K.", "Moral", "—", "—"]];
+  const today = d.getDay() - 1;   // 0 = Monday … 5 = Saturday, -1 = Sunday
+  const table = `<div class="bench-tt"><b>TIME TABLE · VII-B</b><table>${DAYS.map((r, i) =>
+    `<tr${i === today ? ' class="tt-today"' : ""}>${r.map((c, j) => j ? `<td>${c}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("")}</table></div>`;
+
   const scene = document.createElement("div");
   scene.className = "bench-scene";
   scene.setAttribute("aria-hidden", "true");
@@ -23,6 +33,7 @@
       </picture>
       <div class="bench-board"><span class="bench-date">${date}<br>${day}</span>
         <span class="bench-lesson"><b>Science</b><br>Ch. 6 Life Processes</span></div>
+      ${table}
       <div class="bench-teacher" id="benchMrsT"><img src="/bench/art/mrs-t-board.avif" alt=""></div>
     </div>`;
   document.body.prepend(scene);
@@ -88,12 +99,18 @@
       }
     });
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && root.classList.contains("bk-full")) setFull(false); });
+    // Shut: the notebook closes and lies on the desk, cover up. Tap it to open it again.
+    const closed = document.createElement("button");
+    closed.type = "button"; closed.className = "bk-closed"; closed.setAttribute("aria-label", "Open the notebook");
+    closed.innerHTML = `<img src="/bench/art/notebook-closed.avif" alt="" width="640" height="520"><span class="bk-label">${esc(isHome ? "That Last Page" : (document.querySelector("main h1:not([hidden])") || document.querySelector("main h1") || { textContent: "Rough work" }).textContent.trim())}<small>rough notebook · VII-B</small></span><span class="bk-open-say">tap to open</span>`;
+    top.after(closed);
     tools.querySelector("[data-shut]").addEventListener("click", () => {
-      try { sessionStorage.removeItem("lp.bag"); } catch (e) {}
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       setFull(false);
-      if (isHome) shutInBag(); else location.href = home;
+      root.classList.add("bk-shut");
+      closed.focus({ preventScroll: true });
     });
+    closed.addEventListener("click", () => root.classList.remove("bk-shut"));
   }
 
   // The landing: your bag on the desk. Tap it, it opens, the notebook comes out and the games
@@ -125,4 +142,41 @@
     });
   }
   if (isHome && !sessionStorage.getItem("lp.bag")) shutInBag();
+
+  // ---------- passing the chit ----------
+  // Every "send it to a friend" on these pages (the games, FLAMES, the puzzles) goes through
+  // navigator.share; here that's your benchmate turning round for the chit. On it, your
+  // message; pass it on WhatsApp, copy the link, or (where there is one) the share sheet.
+  const nativeShare = navigator.share ? navigator.share.bind(navigator) : null;
+  const passChit = (data) => new Promise((resolve, reject) => {
+    const text = data.text || data.title || "", url = data.url || "";
+    const whole = url ? `${text} ${url}` : text;
+    const dlg = document.createElement("dialog");
+    dlg.className = "chit-dlg";
+    dlg.innerHTML = `<img class="chit-mate" src="/bench/art/benchmate-chit.avif" alt="" width="641" height="700">
+      <div class="chit-note"><button type="button" class="chit-x" aria-label="Keep it">×</button>
+        <h2>Pass the chit</h2><p class="chit-msg">${esc(text)}</p>${url ? `<p class="chit-url">${esc(url.replace(/^https?:\/\//, ""))}</p>` : ""}
+        <div class="chit-ways"><a class="button primary" data-wa target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(whole)}">Pass it on WhatsApp</a>
+          <button type="button" class="button" data-copy>Copy the link</button>${nativeShare ? '<button type="button" class="text-button" data-more>other apps…</button>' : ""}</div>
+        <p class="chit-done" hidden></p></div>`;
+    document.body.append(dlg);
+    let done = false;
+    const finish = (ok) => { if (done) return; done = true; dlg.close(); dlg.remove(); ok ? resolve() : reject(new DOMException("Kept the chit", "AbortError")); };
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); finish(false); });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) finish(false); });
+    dlg.querySelector(".chit-x").addEventListener("click", () => finish(false));
+    dlg.querySelector("[data-wa]").addEventListener("click", () => setTimeout(() => finish(true), 300));
+    dlg.querySelector("[data-copy]").addEventListener("click", async (e) => {
+      try { await navigator.clipboard.writeText(whole); } catch { prompt("Copy this:", whole); }
+      const note = dlg.querySelector(".chit-done"); note.hidden = false; note.textContent = "Copied! Paste it in the chat.";
+      e.currentTarget.textContent = "Copied ✓";
+      setTimeout(() => finish(true), 1100);
+    });
+    const more = dlg.querySelector("[data-more]");
+    if (more) more.addEventListener("click", async () => {
+      try { await nativeShare(data); finish(true); } catch (err) { if (err && err.name !== "AbortError") dlg.querySelector("[data-copy]").click(); }
+    });
+    dlg.showModal();
+  });
+  try { Object.defineProperty(navigator, "share", { value: passChit, configurable: true }); } catch (e) { navigator.share = passChit; }
 })();

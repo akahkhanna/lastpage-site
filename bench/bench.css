@@ -181,3 +181,48 @@ html.bench .sheet > .content { view-transition-name:notebook }
   .bk-left div#grid { max-width:min(360px, 100cqh - 300px); margin-block:8px }
   .bk-left div#grid button { font-size:clamp(16px, 4.2cqh, 28px) }
 }
+
+/* ---------- the timetable on the wall ---------- */
+.bench-tt { position:absolute; left:82%; top:9%; width:11.6cqw; padding:.5cqw .6cqw .6cqw; background:#fbf4e2; color:#2b3550; transform:rotate(1.4deg);
+  box-shadow:0 .25cqw .6cqw #5a3a1a55; font-family:Kalam, var(--display) }
+.bench-tt::before { content:""; position:absolute; left:50%; top:-.35cqw; width:.8cqw; height:.8cqw; border-radius:50%; background:radial-gradient(circle at 35% 35%, #ff8a7a, #b8281e 70%); box-shadow:0 .1cqw .2cqw #0006 }
+.bench-tt b { display:block; text-align:center; font-size:.7cqw; letter-spacing:.05em; color:#7a2e2e; margin-bottom:.2cqw }
+.bench-tt table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.46cqw; line-height:1.25 }
+.bench-tt th, .bench-tt td { border:.06cqw solid #2b355066; padding:0; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:clip; font-weight:400 }
+.bench-tt th { font-weight:700; color:#7a2e2e }
+.bench-tt tr.tt-today { outline:.14cqw solid #c0392b; outline-offset:.05cqw; border-radius:40%; background:#fff3a866 }
+@media (max-aspect-ratio:1/1) { .bench-tt { display:none } }
+
+/* ---------- shut: the notebook lying closed on the desk ---------- */
+.bk-closed { display:none }
+html.bk-shut .sheet > .content { opacity:0; pointer-events:none; transform:translate(-50%, 40px) rotate(-.25deg) scale(.96) }
+html.bk-shut .bk-closed { display:block; position:fixed; z-index:2; left:50%; top:calc(clamp(150px, 25vh, calc(max(100vw * 941 / 1672, 100vh) * .29)) + 4vh);
+  width:min(400px, 34vw); padding:0; border:0; background:none; cursor:pointer; transform:translateX(-50%) rotate(-3deg);
+  filter:drop-shadow(0 16px 18px #3a1d0870); animation:bk-lay .45s ease-out both }
+.bk-closed img { display:block; width:100%; height:auto }
+.bk-closed .bk-label { position:absolute; left:28%; right:26%; top:19%; height:18%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#2b4c8c;
+  font:700 clamp(14px, 1.6vw, 22px)/1.1 Kalam, var(--display); text-align:center; transform:rotate(-1deg) }
+.bk-closed .bk-open-say { position:absolute; left:0; right:0; bottom:-38px; color:#fffaf0; font:700 22px Kalam, var(--display); text-shadow:0 2px 6px #000a }
+.bk-closed:focus-visible { outline:3px solid #fffaf0; outline-offset:6px }
+@keyframes bk-lay { from { opacity:0; transform:translate(-50%, -30px) rotate(-1deg) scale(1.15) } }
+html.bk-shut .bk-tools { display:none }
+
+/* ---------- pass the chit ---------- */
+dialog.chit-dlg { width:min(760px, calc(100% - 24px)); max-width:none; max-height:none; padding:0; border:0; background:none; box-shadow:none; overflow:visible }
+dialog.chit-dlg::backdrop { background:#1a120a8c }
+.chit-mate { position:absolute; right:-40px; bottom:-30px; width:min(300px, 40vw); height:auto; pointer-events:none; animation:chit-turn .5s ease-out both }
+.chit-note { position:relative; width:min(440px, 100%); margin:0 0 0 0; padding:22px 24px 20px 58px; color:#2b4c8c; transform:rotate(-1.5deg);
+  background:linear-gradient(90deg, transparent 40px, #e3a39b 40px 42px, transparent 0), repeating-linear-gradient(to bottom, transparent 0 29px, #9db7d670 29px 30px) 0 12px, #fdfbf4;
+  box-shadow:0 18px 40px #0007; clip-path:polygon(0 1%, 8% 0, 22% 1.5%, 40% 0, 60% 1%, 80% 0, 100% 1.2%, 99.4% 98%, 85% 100%, 62% 98.6%, 40% 100%, 18% 98.8%, 0 100%);
+  transform-origin:50% 0; animation:chit-open .45s .2s cubic-bezier(.3,.7,.3,1) both }
+.chit-note h2 { margin:0 0 4px; color:#7a2e2e; font:700 26px/30px Kalam, var(--display) }
+.chit-msg { margin:0; font:400 21px/30px Kalam, var(--display) }
+.chit-url { margin:0 0 6px; color:#5d6170; font:400 14px/30px var(--body); word-break:break-all }
+.chit-ways { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px }
+.chit-done { margin:8px 0 0; color:#2f7d4f; font:700 18px Kalam, var(--display) }
+.chit-x { position:absolute; right:10px; top:6px; border:0; background:none; color:#7a2e2e; font:700 26px/1 var(--body); cursor:pointer }
+@keyframes chit-open { from { transform:rotate(-1.5deg) scaleY(.15) scaleX(.6); opacity:0 } }
+@keyframes chit-turn { from { transform:translateX(60px); opacity:0 } }
+@media (max-width:600px) { .chit-mate { width:150px; right:-10px; bottom:-150px } }
+@media (prefers-reduced-motion:reduce) { .chit-note, .chit-mate, html.bk-shut .bk-closed { animation:none } }
+.bk-closed .bk-label small { font:400 clamp(11px, 1vw, 14px)/1.2 Kalam, var(--display); color:#5d6170 }
