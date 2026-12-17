@@ -134,7 +134,7 @@
         <img class="bag-img" src="/bench/art/schoolbag-closed.avif" alt="" width="760" height="507">
         <img class="bag-book" src="/bench/art/notebook-closed.avif" alt="" loading="lazy">
       </button>
-      <p class="bag-say">Open your bag<small>the last page is inside</small></p>`;
+      <p class="bag-say">Open your bag<small>your notebook is inside</small></p>`;
     top.after(bag);
     const warm = () => { new Image().src = "/bench/art/schoolbag-open.avif"; new Image().src = "/bench/art/notebook-closed.avif"; };
     bag.addEventListener("pointerover", warm, { once: true }); bag.addEventListener("touchstart", warm, { once: true, passive: true });
