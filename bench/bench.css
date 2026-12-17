@@ -49,14 +49,14 @@ html.bench .site-header { display:none }
 
 /* The notebook, open on your desk: where you write and play. */
 html.bench main.sheet { position:relative; z-index:1; min-height:0; background:none; padding-bottom:60px }
-html.bench .game-page { box-sizing:border-box; width:min(860px, calc(100% - 24px)); margin:calc(max(100vw * 941 / 1672, 100lvh) * .36 - 60px) auto 0; padding:26px clamp(18px, 4vw, 44px) 40px clamp(52px, 8vw, 84px);
+html.bench .sheet > .content { box-sizing:border-box; width:min(860px, calc(100% - 24px)); margin:calc(max(100vw * 941 / 1672, 100lvh) * .36 - 60px) auto 0; padding:26px clamp(18px, 4vw, 44px) 40px clamp(52px, 8vw, 84px);
   border-radius:3px 6px 6px 3px; color:var(--ink);
   background:linear-gradient(90deg, transparent calc(clamp(52px, 8vw, 84px) - 16px), #e3a39b calc(clamp(52px, 8vw, 84px) - 16px) calc(clamp(52px, 8vw, 84px) - 14px), transparent 0),
              repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4;
   box-shadow:0 1px 0 #fff inset, 0 18px 40px #3a1d0855, 0 3px 0 #e8dfcc, 0 6px 0 #d9ccb2; transform:rotate(-.4deg) }
-html.bench .game-page::before { content:""; position:absolute; left:0; top:0; bottom:0; width:18px; border-radius:3px 0 0 3px; background:linear-gradient(90deg, #0000001c, transparent) }
-@media (max-aspect-ratio:1/1) { html.bench .game-page { margin-top:calc(max(100vw * 1440 / 810, 100lvh) * .4 - 40px); transform:none } }
-@media (max-width:530px) { html.bench .game-page { width:calc(100% - 12px); padding:20px 14px 34px 46px;
+html.bench .sheet > .content::before { content:""; position:absolute; left:0; top:0; bottom:0; width:18px; border-radius:3px 0 0 3px; background:linear-gradient(90deg, #0000001c, transparent) }
+@media (max-aspect-ratio:1/1) { html.bench .sheet > .content { margin-top:calc(max(100vw * 1440 / 810, 100lvh) * .4 - 40px); transform:none } }
+@media (max-width:530px) { html.bench .sheet > .content { width:calc(100% - 12px); padding:20px 14px 34px 46px;
   background:linear-gradient(90deg, transparent 34px, #e3a39b 34px 36px, transparent 0), repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4 } }
 
 /* The start screen sits straight on the page, not on a card of its own. */
@@ -69,3 +69,66 @@ html.bench .page-footer { position:relative; z-index:1; background:#fffaf0; }
 /* Book cricket: the open textbook lies in the middle of the page, with a way to shut it. */
 .bk-row:has(.tb-wrap) { justify-items:center }
 .tb-shut { min-height:36px; padding:0 14px; border:1px solid #a63d3366; border-radius:999px; background:#fffaf0; color:var(--red); font:700 14px var(--body); cursor:pointer }
+
+/* The notifications bell (push.js) sits with the other chips. */
+.bench-links #lpBell { min-height:0 !important; min-width:0 !important; padding:6px 12px !important; border-radius:999px !important; background:#fffaf0e6 !important; box-shadow:0 1px 4px #0003; color:#3b2a1a; font:700 14px var(--body) !important; white-space:nowrap }
+@media (max-width:530px) { .bench-links #lpBell { padding:5px 10px !important; font-size:12.5px !important } }
+
+/* ---------- the landing: your bag on the desk ---------- */
+html.bench .sheet > .content { transition:opacity .6s ease, transform .6s ease }
+@media (min-width:531px) { html.bench .sheet > .content.bench-home { width:min(1080px, calc(100% - 24px)) } }
+html.bag-shut .sheet > .content, html.bag-shut .page-footer { opacity:0; transform:translateY(50px) rotate(-.4deg); pointer-events:none }
+.bench-bag { position:absolute; z-index:3; left:50%; top:calc(max(100vw * 941 / 1672, 100lvh) * .40); width:min(440px, 74vw); transform:translateX(-50%); text-align:center; transition:opacity .5s ease, transform .6s ease }
+@media (max-aspect-ratio:1/1) { .bench-bag { top:calc(max(100vw * 1440 / 810, 100lvh) * .44) } }
+.bag-btn { position:relative; display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 18px 20px #3a1d0870); animation:bag-wait 2.8s ease-in-out infinite }
+.bag-btn:focus-visible { outline:3px solid #fffaf0; outline-offset:6px; border-radius:12px }
+.bag-img { display:block; width:100%; height:auto }
+.bag-book { position:absolute; left:27%; top:22%; width:32%; opacity:0; transform-origin:50% 100% }
+.bench-bag.opening .bag-btn { animation:none }
+.bench-bag.book-out .bag-book { opacity:1; animation:bag-book .8s cubic-bezier(.3,.7,.3,1) forwards }
+.bench-bag.gone { opacity:0; transform:translate(-50%, 60px) }
+.bag-say { margin:12px 0 0; color:#fffaf0; font:700 clamp(28px, 3.6vw, 38px)/1.1 Kalam, var(--display); text-shadow:0 2px 8px #000a; pointer-events:none; transition:opacity .25s }
+.bag-say small { display:block; margin-top:4px; font:400 clamp(16px, 1.8vw, 19px)/1.2 Kalam, var(--display) }
+.bench-bag.opening .bag-say { opacity:0 }
+@keyframes bag-wait { 0%,100% { transform:rotate(0) } 6% { transform:rotate(-2deg) } 12% { transform:rotate(1.5deg) } 18% { transform:rotate(0) } }
+@keyframes bag-book { 0% { transform:translateY(0) scale(.95) rotate(-3deg) } 55% { transform:translateY(-105%) scale(1.25) rotate(4deg) } 100% { transform:translateY(-60%) scale(2.4) rotate(0); opacity:0 } }
+
+/* The landing's games, doodled on the page. */
+html.bench .bench-home .game-card { border:1.5px solid #2b4c8c30; box-shadow:0 2px 0 #2b4c8c12; transform:rotate(-.5deg) }
+html.bench .bench-home .game-card:nth-child(even) { transform:rotate(.6deg) }
+html.bench .bench-home .game-card:hover { transform:rotate(0) translateY(-3px) }
+html.bench .bench-home .pills li { background:#fffdf8 }
+@media (prefers-reduced-motion:reduce) { .bag-btn, .bench-bag.book-out .bag-book { animation:none } html.bench .sheet > .content, .bench-bag { transition:none } }
+
+/* ---------- the open notebook: a two-page spread on a wide window ---------- */
+.bk-page { display:contents }
+@media (min-width:900px) and (min-aspect-ratio:5/4) {
+  html.bench, html.bench body { height:100%; overflow:hidden }
+  html.bench main.sheet { padding:0 }
+  html.bench .sheet > .content, html.bench .sheet > .content.bench-home {
+    position:fixed; z-index:1; left:50%; top:calc(max(100vw * 941 / 1672, 100vh) * .29); bottom:16px;
+    width:min(1280px, calc(100vw - 56px)); margin:0; padding:7px; border:0; border-radius:8px;
+    display:grid; grid-template-columns:1fr 1fr; background:#8a4b24; color:var(--ink);
+    box-shadow:0 2px 0 #b9773f inset, 0 22px 50px #3a1d0870, 0 3px 0 #e8dfcc, 0 6px 0 #d9ccb2;
+    transform:translateX(-50%) rotate(-.25deg) }
+  html.bench .sheet > .content::before { display:none }
+  html.bag-shut .sheet > .content { transform:translate(-50%, 50px) rotate(-.25deg) }
+  .bk-page { display:block; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#9db7d6 transparent;
+    background:repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4 }
+  .bk-left { position:relative; padding:24px 30px 30px 72px; border-radius:4px 0 0 4px;
+    background:linear-gradient(90deg, transparent 54px, #e3a39b 54px 56px, transparent 0), linear-gradient(270deg, #0000001f, transparent 34px),
+               repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4; background-attachment:local }
+  .bk-right { padding:24px 34px 30px 44px; border-radius:0 4px 4px 0;
+    background:linear-gradient(90deg, #00000026, transparent 38px), repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4; background-attachment:local }
+  html.bench .bk-right .about { margin-top:0; padding-top:0; border-top:0 }
+  .bk-right .about h2:first-child { margin-top:0 }
+  .bk-right .page-footer { margin-top:24px }
+  /* The landing, a little smaller so the games fit the page. */
+  .bench-home .page-heading p.hero-line { font-size:clamp(28px, 2.9vw, 40px) }
+  .bench-home .lede { font-size:16px; margin-bottom:14px }
+  .bench-home .pills { margin-bottom:18px }
+  .bench-home .game-grid { gap:12px }
+  .bench-home .art { height:92px }
+  .bench-home .game-name { min-height:46px; font-size:clamp(15px, 1.5vw, 19px) }
+  .bench-home .bk-right .game-section:first-child { margin-top:0 }
+}

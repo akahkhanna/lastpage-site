@@ -23,7 +23,7 @@
 
   addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
-    const main = document.querySelector("main .content, main .wrap, main");
+    const main = document.querySelector("main .bk-left") || document.querySelector("main .content, main .wrap, main");
     if (!main) return;
     const p = document.createElement("p");
     p.className = "install-line";

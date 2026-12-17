@@ -32,6 +32,50 @@
   top.className = "bench-top";
   const home = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true ? "/app/" : "/games/";
   top.innerHTML = `<a class="bench-label" href="${home}"><b>That Last Page</b><small>the last page was for us</small></a>
-    <nav class="bench-links" id="benchLinks" aria-label="Pages"><a href="/board/">Family board</a></nav>`;
+    <nav class="bench-links site-nav" id="benchLinks" aria-label="Pages"><a href="/board/">Family board</a></nav>`;
   scene.after(top);
+
+  // The notebook lies open on the desk: on a wide window it's a spread, like the app on the
+  // Duo held wide. The game on the left page; how to play (and the rest) on the right.
+  // On anything narrower the two pages are just one page, one after the other (bench.css).
+  const book = document.querySelector("main.sheet > .content");
+  if (book) {
+    const left = document.createElement("div"), right = document.createElement("div");
+    left.className = "bk-page bk-left"; right.className = "bk-page bk-right";
+    let onRight = false;
+    for (const el of [...book.children]) {
+      if (el.matches(".about, [data-right]")) onRight = true;
+      (onRight ? right : left).append(el);
+    }
+    book.append(left, right);
+  }
+
+  // The landing: your bag on the desk. Tap it, it opens, the notebook comes out and the games
+  // are on its last page. Once a visit (the notebook stays out while you go between pages).
+  if (document.body.dataset.page !== "home" || sessionStorage.getItem("lp.bag")) return;
+  root.classList.add("bag-shut");
+  const bag = document.createElement("div");
+  bag.className = "bench-bag";
+  bag.innerHTML = `<button type="button" class="bag-btn" aria-label="Open your bag">
+      <img class="bag-img" src="/bench/art/schoolbag-closed.avif" alt="" width="760" height="507">
+      <img class="bag-book" src="/bench/art/notebook-closed.avif" alt="">
+    </button>
+    <p class="bag-say">Open your bag<small>the last page is inside</small></p>`;
+  top.after(bag);
+  new Image().src = "/bench/art/schoolbag-open.avif";
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
+  bag.querySelector("button").addEventListener("click", async () => {
+    if (bag.classList.contains("opening")) return;
+    try { sessionStorage.setItem("lp.bag", "1"); } catch (e) {}
+    bag.classList.add("opening");
+    bag.querySelector(".bag-img").src = "/bench/art/schoolbag-open.avif";
+    await wait(420);
+    bag.classList.add("book-out");
+    await wait(560);
+    root.classList.remove("bag-shut");
+    bag.classList.add("gone");
+    await wait(600);
+    bag.remove();
+  });
 })();
