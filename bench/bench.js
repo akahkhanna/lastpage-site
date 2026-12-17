@@ -100,9 +100,13 @@
     });
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && root.classList.contains("bk-full")) setFull(false); });
     // Shut: the notebook closes and lies on the desk, cover up. Tap it to open it again.
+    // Your Science notebook (the lesson on the board), name on the label as you'd have written it.
+    let myName = "";
+    try { myName = (localStorage.getItem("lp.name") || localStorage.getItem("lp.from") || "").trim(); } catch (e) {}
+    myName = myName ? myName.charAt(0).toUpperCase() + myName.slice(1).toLowerCase() : "";
     const closed = document.createElement("button");
     closed.type = "button"; closed.className = "bk-closed"; closed.setAttribute("aria-label", "Open the notebook");
-    closed.innerHTML = `<img src="/bench/art/notebook-closed.avif" alt="" width="640" height="520"><span class="bk-label">${esc(isHome ? "That Last Page" : (document.querySelector("main h1:not([hidden])") || document.querySelector("main h1") || { textContent: "Rough work" }).textContent.trim())}<small>rough notebook · VII-B</small></span><span class="bk-open-say">tap to open</span>`;
+    closed.innerHTML = `<img src="/bench/art/notebook-closed.avif" alt="" width="640" height="520"><span class="bk-label"><span><i>Name</i> ${esc(myName)}</span><span><i>Subject</i> Science</span><span><i>Class</i> VII-B</span></span><span class="bk-open-say">tap to open</span>`;
     top.after(closed);
     tools.querySelector("[data-shut]").addEventListener("click", () => {
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});

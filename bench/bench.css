@@ -200,7 +200,7 @@ html.bk-shut .bk-closed { display:block; position:fixed; z-index:2; left:50%; to
   width:min(400px, 34vw); padding:0; border:0; background:none; cursor:pointer; transform:translateX(-50%) rotate(-3deg);
   filter:drop-shadow(0 16px 18px #3a1d0870); animation:bk-lay .45s ease-out both }
 .bk-closed img { display:block; width:100%; height:auto }
-.bk-closed .bk-label { position:absolute; left:28%; right:26%; top:19%; height:18%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#2b4c8c;
+.bk-closed .bk-label { position:absolute; left:30%; right:27%; top:19.5%; height:17%; display:flex; flex-direction:column; justify-content:center; align-items:stretch; gap:0; color:#2b4c8c;
   font:700 clamp(14px, 1.6vw, 22px)/1.1 Kalam, var(--display); text-align:center; transform:rotate(-1deg) }
 .bk-closed .bk-open-say { position:absolute; left:0; right:0; bottom:-38px; color:#fffaf0; font:700 22px Kalam, var(--display); text-shadow:0 2px 6px #000a }
 .bk-closed:focus-visible { outline:3px solid #fffaf0; outline-offset:6px }
@@ -225,4 +225,5 @@ dialog.chit-dlg::backdrop { background:#1a120a8c }
 @keyframes chit-turn { from { transform:translateX(60px); opacity:0 } }
 @media (max-width:600px) { .chit-mate { width:150px; right:-10px; bottom:-150px } }
 @media (prefers-reduced-motion:reduce) { .chit-note, .chit-mate, html.bk-shut .bk-closed { animation:none } }
-.bk-closed .bk-label small { font:400 clamp(11px, 1vw, 14px)/1.2 Kalam, var(--display); color:#5d6170 }
+.bk-closed .bk-label > span { display:flex; gap:.4em; min-height:1.25em; border-bottom:1px solid #2b4c8c55; font-size:clamp(12px, 1.15vw, 17px); line-height:1.25; text-align:left }
+.bk-closed .bk-label i { font:400 .72em/1.6 var(--body); font-style:normal; color:#5d6170; flex:none; width:3.6em }
