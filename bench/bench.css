@@ -239,3 +239,19 @@ dialog.chit-dlg::backdrop { background:#1a120a8c }
   .bench-home .page-heading p.hero-line { font-size:clamp(26px, 7.4vw, 34px); line-height:1.12 }
   .bench-home .lede { font-size:16px; margin-bottom:10px }
 }
+
+/* Phones: the notebook opened up to fill the screen (tap it), like the sheet in the app. */
+.bk-back { display:none }
+@media (max-aspect-ratio:1/1) {
+  html.bk-open, html.bk-open body { overflow:hidden; height:100% }
+  html.bk-open .bench-top, html.bk-open .bench-bag { display:none }
+  html.bench.bk-open .sheet > .content, html.bench.bk-open body[data-page=home] .sheet > .content {
+    position:fixed; inset:0; width:100%; margin:0; border-radius:0; transform:none;
+    overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    padding-top:calc(env(safe-area-inset-top) + 46px); padding-bottom:calc(env(safe-area-inset-bottom) + 30px);
+    background-attachment:local, local, local }
+  html.bk-open .sheet > .content::before { position:fixed; top:0; bottom:0 }
+  html.bk-open .bk-back { display:block; position:fixed; z-index:6; right:10px; top:calc(env(safe-area-inset-top) + 8px);
+    padding:6px 12px; border:1px solid #d9ccb2; border-radius:999px; background:#fffaf0ee; color:#7a2e2e;
+    font:700 15px/1.2 Kalam, var(--display); box-shadow:0 2px 8px #3a1d0822; cursor:pointer }
+}

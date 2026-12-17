@@ -123,6 +123,26 @@
     closed.addEventListener("click", () => root.classList.remove("bk-shut"));
   }
 
+  // On a phone, tap the notebook and it fills the screen, like the sheet in the app: no
+  // classroom round it, the page scrolls inside. "back to the desk" puts it down again.
+  // It stays open as you go from page to page (this visit only).
+  if (book) {
+    const phone = matchMedia("(max-aspect-ratio: 1/1)");
+    const back = document.createElement("button");
+    back.type = "button"; back.className = "bk-back"; back.textContent = "⤡ back to the desk";
+    book.prepend(back);
+    const setOpen = (on) => {
+      root.classList.toggle("bk-open", on);
+      try { on ? sessionStorage.setItem("lp.open", "1") : sessionStorage.removeItem("lp.open"); } catch (e) {}
+    };
+    try { if (phone.matches && sessionStorage.getItem("lp.open")) root.classList.add("bk-open"); } catch (e) {}
+    book.addEventListener("click", (e) => {
+      if (!phone.matches || root.classList.contains("bk-open") || e.target.closest(".bk-back")) return;
+      setOpen(true);
+    });
+    back.addEventListener("click", () => { setOpen(false); book.scrollTop = 0; });
+  }
+
   // The landing: your bag on the desk. Tap it, it opens, the notebook comes out and the games
   // are on its last page. Once a visit (the notebook stays out while you go between pages),
   // and again whenever you shut the notebook.
