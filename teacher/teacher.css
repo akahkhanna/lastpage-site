@@ -1,0 +1,98 @@
+/* Mrs T. on the website (teacher.js): the classroom above the game, her walk up to your desk,
+   the notes you hide behind, and the chit when she takes the last page. The app's teacher
+   (TeacherPatrol.swift and friends), with more room to show the class. */
+@font-face { font-family:Kalam; src:url(/flames/fonts/Kalam-Regular.ttf) format("truetype"); font-weight:400; font-display:swap }
+@font-face { font-family:Kalam; src:url(/flames/fonts/Kalam-Bold.ttf) format("truetype"); font-weight:700; font-display:swap }
+@font-face { font-family:Caveat; src:url(/flames/fonts/Caveat-Variable.ttf) format("truetype"); font-weight:400 700; font-display:swap }
+
+/* ---------- the classroom, above the game ---------- */
+.tl-class { position:relative; height:clamp(130px, 22vw, 250px); margin:0 0 18px; border-radius:12px; overflow:hidden;
+  border:1px solid #d8c39a; box-shadow:0 3px 0 #7b5c3618; background:#f1dcb0 }
+.tl-class > svg.tl-scene { position:absolute; inset:0; width:100%; height:100% }
+.tl-chalk { font-family:Caveat, cursive; fill:#f3efe2 }
+.tl-writing { transform-box:fill-box; transform-origin:20% 100%; animation:tl-write 1.6s ease-in-out infinite }
+@keyframes tl-write { 0%,100% { transform:rotate(0) } 30% { transform:rotate(-7deg) } 60% { transform:rotate(4deg) } }
+.tl-away .tl-back { opacity:0 }
+.tl-back { transition:opacity .25s }
+.tl-dust { animation:tl-float 9s linear infinite; opacity:.0 }
+@keyframes tl-float { 0% { transform:translate(0,0); opacity:0 } 20% { opacity:.8 } 100% { transform:translate(-60px,90px); opacity:0 } }
+
+/* Who's on patrol, and how often: top right of the classroom. */
+.tl-set { position:absolute; right:10px; top:10px; z-index:2; display:flex; align-items:center; gap:6px; padding:5px 11px 5px 9px; border:1px solid #0000; border-radius:999px;
+  font:700 14px/1.1 var(--body); color:#3b2a1a; background:#fffaf0e6; box-shadow:0 1px 3px #0002; cursor:pointer }
+.tl-set:hover { border-color:#a63d3366 }
+.tl-set .tl-dot { width:8px; height:8px; border-radius:50%; background:#3a9a5a } .tl-set[data-freq="off"] .tl-dot { background:#aaa } .tl-set[data-freq="strict"] .tl-dot { background:var(--red) }
+
+dialog.tl-dialog { width:min(380px, calc(100% - 32px)); padding:22px 24px 18px; border:1px solid var(--border); border-radius:14px; background:var(--card); color:var(--ink); box-shadow:0 18px 50px #0004 }
+dialog.tl-dialog::backdrop { background:#1a120a66 }
+.tl-dialog h2 { margin:0 0 4px; font:700 24px var(--display) }
+.tl-dialog p { margin:0 0 12px; color:var(--muted); font-size:15px }
+.tl-dialog label.tl-opt { display:flex; gap:10px; align-items:flex-start; padding:9px 4px; border-top:1px solid var(--soft-border); cursor:pointer }
+.tl-dialog label.tl-opt input { margin-top:4px; accent-color:var(--red) }
+.tl-dialog label.tl-opt small { display:block; color:var(--muted); font-size:13px }
+.tl-dialog .tl-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px }
+.tl-dialog .tl-sound { display:flex; gap:8px; align-items:center; font-size:15px; accent-color:var(--red) }
+
+/* ---------- her walk up to your desk ---------- */
+.tl-dim { position:fixed; inset:0; z-index:900; pointer-events:none; background:radial-gradient(ellipse at 50% 85%, #1a0f0566, #0d0803d9); opacity:0 }
+.tl-walker { position:fixed; z-index:901; left:0; top:0; height:100px; pointer-events:none; transform-origin:50% 100%; filter:drop-shadow(0 12px 22px #0007) }
+.tl-walker img { display:block; height:100%; width:auto }
+.tl-say { position:fixed; z-index:903; max-width:min(320px, 80vw); padding:10px 16px; border-radius:18px; background:#fffdf6; color:#2b1d12;
+  font:700 clamp(19px, 2.6vw, 24px)/1.2 Kalam, var(--display); box-shadow:0 6px 18px #0005; pointer-events:none; animation:tl-pop .18s ease-out both }
+.tl-say::after { content:""; position:absolute; bottom:-9px; left:28px; border:10px solid transparent; border-bottom:0; border-top-color:#fffdf6 }
+@keyframes tl-pop { from { transform:scale(.6); opacity:0 } }
+.tl-hide { position:fixed; z-index:904; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px }
+.tl-hide button { min-height:64px; padding:12px 30px; border:0; border-radius:16px; background:#fffaf0; color:var(--red); box-shadow:0 5px 0 #6b2a22, 0 12px 30px #0006;
+  font:700 clamp(24px, 4vw, 32px)/1 Kalam, var(--display); cursor:pointer; animation:tl-shake .5s ease-in-out infinite; white-space:nowrap }
+.tl-hide button:active { transform:translateY(3px); box-shadow:0 2px 0 #6b2a22 }
+.tl-hide small { white-space:nowrap; color:#fff; font:600 14px var(--body); text-shadow:0 1px 3px #000 }
+@keyframes tl-shake { 0%,100% { transform:rotate(-1.5deg) } 50% { transform:rotate(1.5deg) } }
+.tl-flash { position:fixed; z-index:905; left:50%; top:30%; transform:translateX(-50%) rotate(-4deg); color:#2f7d4f; font:700 clamp(30px, 6vw, 48px)/1 Kalam, var(--display);
+  text-shadow:0 2px 0 #fff, 0 0 18px #fff; pointer-events:none; animation:tl-flash 1.6s ease-out both }
+.tl-flash.tl-close { color:#c06a12 }
+@keyframes tl-flash { 0% { opacity:0; transform:translateX(-50%) rotate(-4deg) scale(.6) } 15% { opacity:1; transform:translateX(-50%) rotate(-4deg) scale(1.05) } 75% { opacity:1 } 100% { opacity:0; transform:translateX(-50%) rotate(-4deg) translateY(-20px) } }
+
+/* ---------- the game's corner: notes over it, or the chit instead of it ---------- */
+.tl-desk { position:relative }
+.tl-cover { position:absolute; inset:-6px -6px auto; min-height:calc(100% + 12px); z-index:30; border-radius:6px; overflow:hidden;
+  background:repeating-linear-gradient(to bottom, transparent 0 31px, #8fb0d4 31px 32px) 0 52px/100% calc(100% - 52px) no-repeat, #fdfbf4;
+  box-shadow:0 10px 30px #0003, inset 0 0 0 1px #0001 }
+.tl-cover::before { content:""; position:absolute; top:0; bottom:0; left:52px; width:1.5px; background:#e3a39b }
+.tl-cover.tl-in { transform-origin:0 50%; animation:tl-turn .38s cubic-bezier(.3,.6,.3,1) both }
+.tl-cover.tl-out { transform-origin:0 50%; animation:tl-turn .28s ease-in reverse both }
+@keyframes tl-turn { from { transform:perspective(1400px) rotateY(-95deg); opacity:.4 } to { transform:perspective(1400px) rotateY(0) } }
+.tl-notes { padding:14px 18px 26px 66px; color:#2b4c8c; font:400 clamp(17px, 2.3vw, 21px)/32px Kalam, var(--display) }
+.tl-notes h3 { margin:0; font:700 clamp(18px, 2.4vw, 22px)/32px Kalam, var(--display); text-decoration:underline; text-underline-offset:5px }
+.tl-notes p { margin:0 }
+.tl-notes .tl-tick { color:#c0392b; font-weight:700; margin-left:8px }
+.tl-notes .tl-good { margin-top:6px; color:#c0392b; font:700 clamp(22px, 3vw, 28px)/40px Caveat, cursive; transform:rotate(-3deg); transform-origin:left }
+.tl-notes .tl-sign { color:#c0392b; font:600 20px/28px Caveat, cursive; padding-left:120px }
+.tl-cover .tl-back-btn { display:block; margin:14px 0 0; min-height:44px; padding:0 18px; border:1.5px solid var(--red); border-radius:999px; background:#fffaf0; color:var(--red); font:700 17px var(--body); cursor:pointer }
+.tl-cover .tl-back-btn[hidden] { display:none }
+
+.tl-chit { padding:24px 18px 28px 66px; color:var(--ink) }
+.tl-stamp { display:inline-block; padding:4px 14px; border:3px solid var(--red); border-radius:6px; color:var(--red); transform:rotate(-6deg);
+  font:700 clamp(28px, 5vw, 40px)/1 var(--display); letter-spacing:.08em; opacity:.92 }
+.tl-chit .tl-taken { margin:16px 0 2px; font:700 24px/32px Kalam, var(--display); color:#2b4c8c }
+.tl-chit .tl-sign { font:600 22px/32px Caveat, cursive; color:var(--red) }
+.tl-chit .tl-ways { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:16px }
+.tl-chit .tl-ways .button { min-height:44px }
+.tl-clock { display:inline-flex; align-items:center; gap:10px; color:var(--muted); font:600 16px var(--body) }
+.tl-clock b { color:var(--ink); font:700 22px var(--display); font-variant-numeric:tabular-nums }
+
+.tl-lines { padding:14px 18px 24px 66px; color:#2b4c8c; font:400 20px/32px Kalam, var(--display) }
+.tl-lines h3 { margin:0; color:var(--red); font:700 22px/32px Kalam, var(--display) }
+.tl-lines ol { margin:0; padding:0 0 0 26px }
+.tl-lines li { min-height:32px }
+.tl-lines input { width:100%; max-width:440px; height:31px; padding:0 2px; border:0; background:#2b4c8c0d; border-radius:4px; caret-color:var(--red); color:#2b4c8c; font:inherit; outline:none }
+.tl-lines input:focus { background:#a63d3312 }
+.tl-lines .tl-nope { color:var(--red); font:600 14px/20px var(--body) }
+
+@media (max-width:530px) {
+  .tl-class { margin:0 -4px 14px; border-radius:10px }
+  .tl-set { right:6px; top:auto; bottom:6px; padding:4px 9px 4px 8px; font-size:12.5px }
+  .tl-notes, .tl-chit, .tl-lines { padding-left:44px } .tl-cover::before { left:34px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tl-writing, .tl-dust, .tl-hide button, .tl-cover.tl-in, .tl-cover.tl-out { animation:none }
+}
