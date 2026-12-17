@@ -93,13 +93,24 @@
   </svg>
   <button type="button" class="tl-set" id="tlSet" aria-haspopup="dialog"><span class="tl-dot" aria-hidden="true"></span><span id="tlSetText"></span></button>`;
 
-  const room = document.createElement("div");
-  room.className = "tl-class";
-  room.innerHTML = scene;
-  app.before(room);
+  // On your bench (bench.js) she's already at the board in the real classroom; elsewhere,
+  // the drawn one goes above the game.
+  const bench = document.querySelector(".bench-scene");
+  let room;
+  if (bench) {
+    room = bench;
+    const links = document.getElementById("benchLinks") || document.body;
+    links.insertAdjacentHTML("afterbegin", scene.slice(scene.indexOf('<button type="button" class="tl-set"')));
+  } else {
+    room = document.createElement("div");
+    room.className = "tl-class";
+    room.innerHTML = scene;
+    app.before(room);
+  }
+  const her = () => room.querySelector("#benchMrsT img, #tlBack");
   app.classList.add("tl-desk");
-  const setBtn = room.querySelector("#tlSet");
-  const showSetting = () => { setBtn.dataset.freq = freq; room.querySelector("#tlSetText").textContent = `Mrs T.: ${FREQ[freq].title.toLowerCase()}`; };
+  const setBtn = document.getElementById("tlSet");
+  const showSetting = () => { setBtn.dataset.freq = freq; document.getElementById("tlSetText").textContent = `Mrs T.: ${FREQ[freq].title.toLowerCase()}`; };
   showSetting();
 
   // An announcement for screen readers.
@@ -178,15 +189,15 @@
   // ---------- her walk ----------
   const img = new Image();
   img.alt = "";
-  img.src = "/teacher/mrs-t.avif";
+  img.src = bench ? "/bench/art/mrs-t-caught.avif" : "/teacher/mrs-t.avif";
   img.onerror = () => { img.onerror = null; img.src = "/teacher/mrs-t.png"; };
-  const RATIO = 718 / 1515;
+  const ratio = () => (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : bench ? 0.667 : 718 / 1515);
 
   let walker, dim, bubble, hideBox, raf = 0, from, to, p = 0;
   // Where she stands at the board, and where she ends up: right at your desk, filling the screen.
   function spots() {
-    const r = room.querySelector("#tlBack").getBoundingClientRect();
-    const h0 = Math.max(60, r.height * 1.25);
+    const r = her().getBoundingClientRect();
+    const h0 = Math.max(60, bench ? r.height : r.height * 1.25);
     from = { x: r.left + r.width / 2, y: r.top + h0, h: h0 };
     const h1 = Math.min(innerHeight * 0.92, 980);
     to = { x: innerWidth / 2 + (innerWidth > 700 ? Math.min(innerWidth * 0.12, 120) : 0), y: innerHeight + h1 * 0.04, h: h1 };
@@ -195,7 +206,7 @@
     const h = from.h + (to.h - from.h) * q;
     const x = from.x + (to.x - from.x) * q, y = from.y + (to.y - from.y) * q;
     walker.style.height = h + "px";
-    walker.style.transform = `translate(${x - h * RATIO / 2}px, ${y - h - bob}px)`;
+    walker.style.transform = `translate(${x - h * ratio() / 2}px, ${y - h - bob}px)`;
     dim.style.opacity = String(Math.min(1, q * 1.15));
     p = q;
   }

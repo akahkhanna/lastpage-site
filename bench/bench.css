@@ -1,0 +1,71 @@
+/* Your bench (bench.js): the classroom behind everything, Mrs T. at the board, and the game
+   played in the notebook lying open on your desk. The art is in /bench/art (wide and tall
+   versions of each scene; sprites with transparent backgrounds). */
+@font-face { font-family:Caveat; src:url(/flames/fonts/Caveat-Variable.ttf) format("truetype"); font-weight:400 700; font-display:swap }
+@font-face { font-family:Kalam; src:url(/flames/fonts/Kalam-Regular.ttf) format("truetype"); font-weight:400; font-display:swap }
+@font-face { font-family:Kalam; src:url(/flames/fonts/Kalam-Bold.ttf) format("truetype"); font-weight:700; font-display:swap }
+
+/* The scene: one picture that always covers the window, anchored at the top (the board stays
+   in view), with everything on it placed in its own coordinates (cqw/cqh of the stage). */
+html.bench { background:#b9773f }
+html.bench body { background:transparent }
+.bench-scene { position:fixed; inset:0; z-index:0; overflow:hidden; background:#b9773f; pointer-events:none }
+.bench-stage { position:absolute; left:50%; top:0; width:max(100vw, calc(100lvh * 1672 / 941)); aspect-ratio:1672 / 941; transform:translateX(-50%); container-type:size }
+.bench-bg { position:absolute; inset:0; width:100%; height:100% }
+@media (max-aspect-ratio:1/1) { .bench-stage { width:max(100vw, calc(100lvh * 810 / 1440)); aspect-ratio:810 / 1440 } }
+
+/* The board: today's date in 1997 in the corner, and the lesson, in chalk. */
+.bench-board { position:absolute; left:35.6%; top:5.2%; width:28.8%; height:14%; color:#f2efe4; font-family:Caveat, cursive; opacity:.9 }
+.bench-date { position:absolute; left:3%; top:6%; padding:0 3% 2% 0; border-right:.12cqw solid #f2efe4aa; border-bottom:.12cqw solid #f2efe4aa; font-size:1.25cqw; line-height:1.15 }
+.bench-lesson { position:absolute; left:30%; top:14%; font-size:1.5cqw; line-height:1.3 }
+.bench-lesson b { font-weight:600; text-decoration:underline; text-underline-offset:.3cqw }
+@media (max-aspect-ratio:1/1) {
+  .bench-board { left:16%; top:13.6%; width:64%; height:17.4% }
+  .bench-date { font-size:3.1cqw }
+  .bench-lesson { left:4%; top:46%; font-size:3.7cqw }
+}
+
+/* Mrs T. at the board, cut off where the class sits in front of her. */
+.bench-teacher { position:absolute; left:53.5%; top:6.4%; width:11cqw; height:calc(28.6cqh - 6.4cqh); overflow:hidden; transition:opacity .25s }
+.bench-teacher img { display:block; width:100% }
+@media (max-aspect-ratio:1/1) { .bench-teacher { left:50%; top:17%; width:27cqw; height:calc(38.6cqh - 17cqh) } }
+.tl-away .bench-teacher { opacity:0 }
+
+/* Along the top of the wall: the name on a scrap of paper, and the way out. */
+html.bench .site-header { display:none }
+.bench-top { position:relative; z-index:2; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:12px clamp(12px, 3vw, 28px) 0; pointer-events:none }
+.bench-top > * { pointer-events:auto }
+.bench-label { display:inline-flex; flex-direction:column; padding:8px 18px 9px 22px; border-radius:2px; text-decoration:none; color:#262e43; transform:rotate(-2deg);
+  background:repeating-linear-gradient(to bottom, transparent 0 17px, #9db7d655 17px 18px) 0 6px, #fffaf0; box-shadow:0 2px 8px #0003; border-left:2px solid #e3a39b }
+.bench-label b { font:700 clamp(20px, 2.4vw, 28px)/1.05 Kalam, var(--display); color:#7a2e2e }
+.bench-label small { font:400 13px/1.3 Kalam, var(--display); color:#2b4c8c }
+.bench-links { display:flex; gap:8px; align-items:center }
+.bench-links a, .bench-links .tl-set { white-space:nowrap; }
+@media (max-width:530px) {
+  .bench-label { padding:6px 12px 7px 16px } .bench-label small { display:none } .bench-label b { font-size:19px }
+  .bench-links { gap:6px } .bench-links a, .bench-links .tl-set { padding:5px 10px; font-size:12.5px }
+}
+.bench-links a, .bench-links .tl-set { position:static; padding:6px 12px; border-radius:999px; background:#fffaf0e6; box-shadow:0 1px 4px #0003; color:#3b2a1a; font:700 14px var(--body); text-decoration:none }
+
+/* The notebook, open on your desk: where you write and play. */
+html.bench main.sheet { position:relative; z-index:1; min-height:0; background:none; padding-bottom:60px }
+html.bench .game-page { box-sizing:border-box; width:min(860px, calc(100% - 24px)); margin:calc(max(100vw * 941 / 1672, 100lvh) * .36 - 60px) auto 0; padding:26px clamp(18px, 4vw, 44px) 40px clamp(52px, 8vw, 84px);
+  border-radius:3px 6px 6px 3px; color:var(--ink);
+  background:linear-gradient(90deg, transparent calc(clamp(52px, 8vw, 84px) - 16px), #e3a39b calc(clamp(52px, 8vw, 84px) - 16px) calc(clamp(52px, 8vw, 84px) - 14px), transparent 0),
+             repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4;
+  box-shadow:0 1px 0 #fff inset, 0 18px 40px #3a1d0855, 0 3px 0 #e8dfcc, 0 6px 0 #d9ccb2; transform:rotate(-.4deg) }
+html.bench .game-page::before { content:""; position:absolute; left:0; top:0; bottom:0; width:18px; border-radius:3px 0 0 3px; background:linear-gradient(90deg, #0000001c, transparent) }
+@media (max-aspect-ratio:1/1) { html.bench .game-page { margin-top:calc(max(100vw * 1440 / 810, 100lvh) * .4 - 40px); transform:none } }
+@media (max-width:530px) { html.bench .game-page { width:calc(100% - 12px); padding:20px 14px 34px 46px;
+  background:linear-gradient(90deg, transparent 34px, #e3a39b 34px 36px, transparent 0), repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4 } }
+
+/* The start screen sits straight on the page, not on a card of its own. */
+html.bench .live-panel { background:transparent; border:0; box-shadow:none; max-width:none }
+html.bench .live-copy { padding:0 }
+html.bench .live-art { background:transparent; border:0 }
+html.bench .about { margin-top:30px; padding-top:20px; border-top:2px dashed #9db7d6 }
+html.bench .page-footer { position:relative; z-index:1; background:#fffaf0; }
+
+/* Book cricket: the open textbook lies in the middle of the page, with a way to shut it. */
+.bk-row:has(.tb-wrap) { justify-items:center }
+.tb-shut { min-height:36px; padding:0 14px; border:1px solid #a63d3366; border-radius:999px; background:#fffaf0; color:var(--red); font:700 14px var(--body); cursor:pointer }

@@ -30,14 +30,17 @@
       <span class="tb-spread">${printed("left", page, page)}${printed("right", page + 1, page + 1)}</span>`;
   }
   // Beside the score: the book, shut until the first flip, then open at the page it fell open at.
-  function html(page, label) {
-    if (page == null) {
-      return `<span class="tb-closed" id="flip" role="button" tabindex="0" aria-label="${label || "flip the book"}">
+  // Shut by hand ("shut the book"): it stays shut, showing the page it was open at, until the next flip.
+  let shut = false;
+  const closedBook = (label) => `<span class="tb-closed" id="flip" role="button" tabindex="0" aria-label="${label || "flip the book"}">
         <span class="tb-block"></span><span class="tb-cover"><b>SCIENCE</b><i></i><small>Class VII</small></span>
       </span>`;
-    }
+  function html(page, label) {
+    if (page == null) { shut = false; return closedBook(label); }
+    if (shut) return closedBook(label) + `<span class="tb-landed">page ${page}</span>`;
     return `<span class="tb-wrap" id="flip" role="button" tabindex="0" aria-label="${label || `open at page ${page}: flip again`}">
-      <span class="tb-open tb-landed-now tb-rest" aria-hidden="true">${spread(page)}</span></span>`;
+      <span class="tb-open tb-landed-now tb-rest" aria-hidden="true">${spread(page)}</span></span>
+      <button type="button" class="tb-shut">shut the book</button>`;
   }
 
   // The book is drawn at its own size and scaled to fit the row (the narrowest phones too).
@@ -59,6 +62,7 @@
       if (nums.length) for (let i = 0; i < 4; i++) { const n = even(); nums[0].textContent = n; nums[1].textContent = n + 1; await wait(70); }
       return;
     }
+    shut = false;
     const opening = !wrap;
     let leaves = "";
     const start = opening ? LEAF_START : 0;
@@ -106,6 +110,16 @@
     if (book.classList.contains("tb-wrap")) fit(book);
     book.addEventListener("click", fn);
     book.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+    // "shut the book": it closes where it is, the page it was open at noted beside it.
+    const close = book.parentElement && book.parentElement.querySelector(".tb-shut");
+    if (close) close.addEventListener("click", () => {
+      const page = +(book.querySelector(".tb-spread .tb-left .tb-num") || {}).textContent;
+      shut = true;
+      close.remove();
+      book.insertAdjacentHTML("afterend", closedBook() + (page ? `<span class="tb-landed">page ${page}</span>` : ""));
+      book.remove();
+      onFlip(scope, fn);
+    });
   }
 
   root.Book = { html, riffle, onFlip };
