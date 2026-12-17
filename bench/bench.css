@@ -55,7 +55,12 @@ html.bench .sheet > .content { box-sizing:border-box; width:min(860px, calc(100%
              repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4;
   box-shadow:0 1px 0 #fff inset, 0 18px 40px #3a1d0855, 0 3px 0 #e8dfcc, 0 6px 0 #d9ccb2; transform:rotate(-.4deg) }
 html.bench .sheet > .content::before { content:""; position:absolute; left:0; top:0; bottom:0; width:18px; border-radius:3px 0 0 3px; background:linear-gradient(90deg, #0000001c, transparent) }
-@media (max-aspect-ratio:1/1) { html.bench .sheet > .content { margin-top:calc(max(100vw * 1440 / 810, 100lvh) * .31 - 30px); transform:none } }
+/* Phones: the notebook comes up high so the game is on screen without scrolling (Safari's bars
+   leave little room). A strip of the classroom shows over it; the home page shows the board too. */
+@media (max-aspect-ratio:1/1) {
+  html.bench .sheet > .content { margin-top:clamp(40px, 7svh, 64px); transform:none }
+  html.bench body[data-page=home] .sheet > .content { margin-top:clamp(96px, 18svh, 150px) }
+}
 @media (max-width:530px) { html.bench .sheet > .content { width:calc(100% - 12px); padding:20px 14px 34px 46px;
   background:linear-gradient(90deg, transparent 34px, #e3a39b 34px 36px, transparent 0), repeating-linear-gradient(to bottom, transparent 0 31px, #9db7d670 31px 32px) 0 18px, #fdfbf4 } }
 
@@ -227,3 +232,10 @@ dialog.chit-dlg::backdrop { background:#1a120a8c }
 @media (prefers-reduced-motion:reduce) { .chit-note, .chit-mate, html.bk-shut .bk-closed { animation:none } }
 .bk-closed .bk-label > span { display:flex; gap:.4em; min-height:1.25em; border-bottom:1px solid #2b4c8c55; font-size:clamp(12px, 1.15vw, 17px); line-height:1.25; text-align:left }
 .bk-closed .bk-label i { font:400 .72em/1.6 var(--body); font-style:normal; color:#5d6170; flex:none; width:3.6em }
+
+/* Phones: the games come into view without scrolling. The pills say what the lede already says. */
+@media (max-aspect-ratio:1/1) {
+  .bench-home .pills { display:none }
+  .bench-home .page-heading p.hero-line { font-size:clamp(26px, 7.4vw, 34px); line-height:1.12 }
+  .bench-home .lede { font-size:16px; margin-bottom:10px }
+}
