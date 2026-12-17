@@ -1,7 +1,7 @@
 /* The installed app's home: the last page of a ruled school notebook, like the iPhone app. */
-@font-face { font-family:Kalam; src:url(/flames/fonts/Kalam-Regular.ttf) format("truetype"); font-weight:400; font-display:swap }
-@font-face { font-family:Kalam; src:url(/flames/fonts/Kalam-Bold.ttf) format("truetype"); font-weight:700; font-display:swap }
-@font-face { font-family:Caveat; src:url(/flames/fonts/Caveat-Variable.ttf) format("truetype"); font-weight:400 700; font-display:swap }
+@font-face { font-family:Kalam; src:url(/bench/fonts/Kalam-Regular.woff2) format("woff2"); font-weight:400; font-display:swap }
+@font-face { font-family:Kalam; src:url(/bench/fonts/Kalam-Bold.woff2) format("woff2"); font-weight:700; font-display:swap }
+@font-face { font-family:Caveat; src:url(/bench/fonts/Caveat-Variable.woff2) format("woff2"); font-weight:400 700; font-display:swap }
 
 :root { color-scheme:light; --paper:#fbf8f0; --rule:#c9d6e8; --margin:#e3a39b; --ink:#262e43;
   --blue:#2b4c8c; --red:#b3261e; --pencil:#6d6a64; --line:32px }

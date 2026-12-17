@@ -189,8 +189,10 @@
   // ---------- her walk ----------
   const img = new Image();
   img.alt = "";
-  img.src = bench ? "/bench/art/mrs-t-caught.avif" : "/teacher/mrs-t.avif";
   img.onerror = () => { img.onerror = null; img.src = "/teacher/mrs-t.png"; };
+  // Fetched once the page has loaded (she's never in the first seconds), so the game comes first.
+  const fetchHer = () => { if (!img.src) img.src = bench ? "/bench/art/mrs-t-caught.avif" : "/teacher/mrs-t.avif"; };
+  if (document.readyState === "complete") setTimeout(fetchHer, 1500); else addEventListener("load", () => setTimeout(fetchHer, 1500));
   const ratio = () => (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : bench ? 0.667 : 718 / 1515);
 
   let walker, dim, bubble, hideBox, raf = 0, from, to, p = 0;
@@ -229,6 +231,7 @@
     state = "coming";
     spots();
     dim = document.createElement("div"); dim.className = "tl-dim";
+    fetchHer();
     walker = document.createElement("div"); walker.className = "tl-walker"; walker.append(img);
     hideBox = document.createElement("div"); hideBox.className = "tl-hide";
     hideBox.innerHTML = `<button type="button" id="tlHideBtn">Back to notes!</button><small>Mrs T. is coming!${matchMedia("(hover: hover)").matches ? " · or press Esc" : ""}</small>`;

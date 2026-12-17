@@ -1,6 +1,6 @@
-@font-face { font-family: "Kalam"; src: url("../flames/fonts/Kalam-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Kalam"; src: url("../flames/fonts/Kalam-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Caveat"; src: url("../flames/fonts/Caveat-Variable.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Kalam"; src: url(/bench/fonts/Kalam-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kalam"; src: url(/bench/fonts/Kalam-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(/bench/fonts/Caveat-Variable.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root { --ink: #24377e; --red: #b8322a; --pencil: #5f5f5f; --paper: #fbfaf6; --rule: #c9d3ea; --margin: #e3a0a0; --print: #455a8a; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

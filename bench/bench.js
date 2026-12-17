@@ -34,7 +34,7 @@
       <div class="bench-board"><span class="bench-date">${date}<br>${day}</span>
         <span class="bench-lesson"><b>Science</b><br>Ch. 6 Life Processes</span></div>
       ${table}
-      <div class="bench-teacher" id="benchMrsT"><img src="/bench/art/mrs-t-board.avif" alt=""></div>
+      <div class="bench-teacher" id="benchMrsT"><img src="/bench/art/mrs-t-board.avif" alt="" decoding="async"></div>
     </div>`;
   document.body.prepend(scene);
 
@@ -68,6 +68,12 @@
         <ul>${p("/test/sudoku.html", "Mini sudoku", "every row, column and box")}${p("/test/dots.html", "Dot to dot", "one line through every square")}${p("/test/trail.html", "Word trail", "find the words in the letters")}</ul></section>`);
     }
   }
+
+  // On a phone (one page, scrolling): once you pick how to play, the game comes up into view.
+  if (book) document.addEventListener("click", (e) => {
+    if (!matchMedia("(max-aspect-ratio: 1/1)").matches || !e.target.closest("[data-act]:not([data-act=link])")) return;
+    setTimeout(() => book.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }), 80);
+  });
 
   // The landing: your bag on the desk. Tap it, it opens, the notebook comes out and the games
   // are on its last page. Once a visit (the notebook stays out while you go between pages).
@@ -106,7 +112,7 @@
     myName = myName ? myName.charAt(0).toUpperCase() + myName.slice(1).toLowerCase() : "";
     const closed = document.createElement("button");
     closed.type = "button"; closed.className = "bk-closed"; closed.setAttribute("aria-label", "Open the notebook");
-    closed.innerHTML = `<img src="/bench/art/notebook-closed.avif" alt="" width="640" height="520"><span class="bk-label"><span><i>Name</i> ${esc(myName)}</span><span><i>Subject</i> Science</span><span><i>Class</i> VII-B</span></span><span class="bk-open-say">tap to open</span>`;
+    closed.innerHTML = `<img src="/bench/art/notebook-closed.avif" alt="" width="640" height="520" loading="lazy"><span class="bk-label"><span><i>Name</i> ${esc(myName)}</span><span><i>Subject</i> Science</span><span><i>Class</i> VII-B</span></span><span class="bk-open-say">tap to open</span>`;
     top.after(closed);
     tools.querySelector("[data-shut]").addEventListener("click", () => {
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -126,14 +132,16 @@
     bag.className = "bench-bag";
     bag.innerHTML = `<button type="button" class="bag-btn" aria-label="Open your bag">
         <img class="bag-img" src="/bench/art/schoolbag-closed.avif" alt="" width="760" height="507">
-        <img class="bag-book" src="/bench/art/notebook-closed.avif" alt="">
+        <img class="bag-book" src="/bench/art/notebook-closed.avif" alt="" loading="lazy">
       </button>
       <p class="bag-say">Open your bag<small>the last page is inside</small></p>`;
     top.after(bag);
-    new Image().src = "/bench/art/schoolbag-open.avif";
+    const warm = () => { new Image().src = "/bench/art/schoolbag-open.avif"; new Image().src = "/bench/art/notebook-closed.avif"; };
+    bag.addEventListener("pointerover", warm, { once: true }); bag.addEventListener("touchstart", warm, { once: true, passive: true });
+    addEventListener("load", () => setTimeout(warm, 2500), { once: true });
     bag.querySelector("button").addEventListener("click", async () => {
       if (bag.classList.contains("opening")) return;
-      try { sessionStorage.setItem("lp.bag", "1"); } catch (e) {}
+      try { localStorage.setItem("lp.bag", "1"); } catch (e) {}
       bag.classList.add("opening");
       bag.querySelector(".bag-img").src = "/bench/art/schoolbag-open.avif";
       await wait(420);
@@ -145,7 +153,10 @@
       bag.remove();
     });
   }
-  if (isHome && !sessionStorage.getItem("lp.bag")) shutInBag();
+  // Once, the first time you come (after that the notebook's already out on the desk).
+  let bagSeen = true;
+  try { bagSeen = !!(localStorage.getItem("lp.bag") || sessionStorage.getItem("lp.bag")); } catch (e) {}
+  if (isHome && !bagSeen) shutInBag();
 
   // ---------- passing the chit ----------
   // Every "send it to a friend" on these pages (the games, FLAMES, the puzzles) goes through
