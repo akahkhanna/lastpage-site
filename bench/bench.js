@@ -72,6 +72,7 @@
   // On a phone (one page, scrolling): once you pick how to play, the game comes up into view.
   if (book) document.addEventListener("click", (e) => {
     if (!matchMedia("(max-aspect-ratio: 1/1)").matches || !e.target.closest("[data-act]:not([data-act=link])")) return;
+    if (root.classList.contains("bk-open")) { book.scrollLeft = 0; return; }   // opened up: already on the game's page
     setTimeout(() => book.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }), 80);
   });
 
@@ -123,6 +124,7 @@
     closed.addEventListener("click", () => root.classList.remove("bk-shut"));
   }
 
+  let openUp = () => {};
   // On a phone, tap the notebook and it fills the screen, like the sheet in the app: no
   // classroom round it, the page scrolls inside. "back to the desk" puts it down again.
   // It stays open as you go from page to page (this visit only).
@@ -133,14 +135,32 @@
     book.prepend(back);
     const setOpen = (on) => {
       root.classList.toggle("bk-open", on);
-      try { on ? sessionStorage.setItem("lp.open", "1") : sessionStorage.removeItem("lp.open"); } catch (e) {}
+      try { sessionStorage.setItem("lp.open", on ? "1" : "0"); } catch (e) {}
     };
-    try { if (phone.matches && sessionStorage.getItem("lp.open")) root.classList.add("bk-open"); } catch (e) {}
+    // Open by default on a phone, as in the app (unless you put it down this visit). The very
+    // first time, the bag comes first; the notebook opens up as it comes out (shutInBag).
+    let putDown = false, inBag = false;
+    try {
+      putDown = sessionStorage.getItem("lp.open") === "0";
+      inBag = document.body.dataset.page === "home" && !(localStorage.getItem("lp.bag") || sessionStorage.getItem("lp.bag"));
+    } catch (e) {}
+    if (phone.matches && !putDown && !inBag) root.classList.add("bk-open");
+    openUp = () => { if (phone.matches && !putDown) root.classList.add("bk-open"); };
     book.addEventListener("click", (e) => {
       if (!phone.matches || root.classList.contains("bk-open") || e.target.closest(".bk-back")) return;
       setOpen(true);
     });
-    back.addEventListener("click", () => { setOpen(false); book.scrollTop = 0; });
+    back.addEventListener("click", () => { setOpen(false); book.scrollTop = 0; book.scrollLeft = 0; });
+    // Open, it's two pages you turn sideways (swipe, or the tab at the bottom): the game on
+    // the first, how it works and the rest on the next. No long scroll.
+    const turn = document.createElement("button");
+    turn.type = "button"; turn.className = "bk-turn";
+    book.append(turn);
+    const onPage = () => Math.round(book.scrollLeft / Math.max(book.clientWidth, 1));
+    const label = () => { turn.textContent = onPage() ? "← turn back" : "turn the page →"; };
+    book.addEventListener("scroll", () => requestAnimationFrame(label), { passive: true });
+    turn.addEventListener("click", () => book.scrollTo({ left: onPage() ? 0 : book.clientWidth, behavior: still ? "auto" : "smooth" }));
+    label();
   }
 
   // The landing: your bag on the desk. Tap it, it opens, the notebook comes out and the games
@@ -168,6 +188,7 @@
       bag.classList.add("book-out");
       await wait(560);
       root.classList.remove("bag-shut");
+      openUp();
       bag.classList.add("gone");
       await wait(600);
       bag.remove();
