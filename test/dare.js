@@ -45,6 +45,7 @@
   function post(puzzle, day, secs, hints) {
     let addr = "", fams = [];
     try { addr = localStorage.getItem("lp.address") || ""; fams = JSON.parse(localStorage.getItem("lp.families") || "[]"); } catch {}
+    if (root.lpTrack) lpTrack("Puzzle done", { puzzle, family: fams.length ? "yes" : "no" });
     if (!addr || !fams.length) return;
     fetch("https://lastpage-api.akkikhanna.workers.dev/a/" + addr + "/result", { method: "POST", headers: { "Content-Type": "application/json" },
       // The families too, so the first of them to finish today can tell the others.

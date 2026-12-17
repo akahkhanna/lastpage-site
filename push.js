@@ -103,6 +103,7 @@
       const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes() });
       await register(sub);
       on = true; paint();
+      if (window.lpTrack) lpTrack("Notifications on", { page: location.pathname });
       say(await whoGets());
     } catch (e) { on = false; paint(); say("Couldn't turn them on: " + e.message); }
   }

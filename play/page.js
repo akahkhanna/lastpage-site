@@ -303,6 +303,7 @@ Riya   Russia Rabbit Ring</span>`;
     app.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", (e) => {
       if (e.target.closest("select")) return;
       const act = b.dataset.act;
+      if (window.lpTrack) lpTrack("Play mode picked", { game: kind, mode: act });
       if (act === "link") {
         const typed = nameIn.value.trim(); if (typed) { localStorage.setItem("lp.from", typed); localStorage.setItem(NAME_KEY, typed.toUpperCase()); }
         location.href = "/hangman/?m=" + ({ hangman: "h", bollywood: "b", hollywood: "y" }[variant]); return;

@@ -48,6 +48,7 @@
     main.prepend(p);
     p.querySelector("[data-add]").addEventListener("click", async () => {
       p.remove();
+      if (window.lpTrack) lpTrack("Install tapped");
       e.prompt();
       try { const c = await e.userChoice; if (c.outcome !== "accepted") localStorage.setItem(NO, String(Date.now())); } catch {}
     });

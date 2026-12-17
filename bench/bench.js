@@ -159,7 +159,7 @@
       if (!phone.matches || root.classList.contains("bk-open") || e.target.closest(".bk-back")) return;
       setOpen(true);
     });
-    back.addEventListener("click", () => { setOpen(false); book.scrollTop = 0; book.scrollLeft = 0; });
+    back.addEventListener("click", () => { if (window.lpTrack) lpTrack("Notebook put down", { page: location.pathname }); setOpen(false); book.scrollTop = 0; book.scrollLeft = 0; });
     // Open, it's two pages you turn sideways (swipe, or the tab at the bottom): the game on
     // the first, how it works and the rest on the next. No long scroll.
     const turn = document.createElement("button");
@@ -191,6 +191,7 @@
     bag.querySelector("button").addEventListener("click", async () => {
       if (bag.classList.contains("opening")) return;
       try { localStorage.setItem("lp.bag", "1"); } catch (e) {}
+      if (window.lpTrack) lpTrack("Bag opened");
       bag.classList.add("opening");
       bag.querySelector(".bag-img").src = "/bench/art/schoolbag-open.avif";
       await wait(420);
@@ -230,8 +231,10 @@
     dlg.addEventListener("cancel", (e) => { e.preventDefault(); finish(false); });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) finish(false); });
     dlg.querySelector(".chit-x").addEventListener("click", () => finish(false));
-    dlg.querySelector("[data-wa]").addEventListener("click", () => setTimeout(() => finish(true), 300));
+    const passed = (via) => { if (window.lpTrack) lpTrack("Chit passed", { page: location.pathname, via }); };
+    dlg.querySelector("[data-wa]").addEventListener("click", () => { passed("whatsapp"); setTimeout(() => finish(true), 300); });
     dlg.querySelector("[data-copy]").addEventListener("click", async (e) => {
+      passed("copy");
       try { await navigator.clipboard.writeText(whole); } catch { prompt("Copy this:", whole); }
       const note = dlg.querySelector(".chit-done"); note.hidden = false; note.textContent = "Copied! Paste it in the chat.";
       e.currentTarget.textContent = "Copied ✓";
@@ -239,7 +242,7 @@
     });
     const more = dlg.querySelector("[data-more]");
     if (more) more.addEventListener("click", async () => {
-      try { await nativeShare(data); finish(true); } catch (err) { if (err && err.name !== "AbortError") dlg.querySelector("[data-copy]").click(); }
+      try { await nativeShare(data); passed("other app"); finish(true); } catch (err) { if (err && err.name !== "AbortError") dlg.querySelector("[data-copy]").click(); }
     });
     dlg.showModal();
   });

@@ -37,8 +37,16 @@
     ws.onopen = () => { tries = 0; };
     ws.onmessage = (e) => {
       let f; try { f = JSON.parse(e.data); } catch { return; }
-      if (f.t === "welcome") { me = f.you; host = f.host; game = f.game; playersWanted = f.players; members = f.members; setStatus(); }
-      else if (f.t === "members") { members = f.members; host = f.host; setStatus(); }
+      if (f.t === "welcome") {
+        const first = me === null;
+        me = f.you; host = f.host; game = f.game; playersWanted = f.players; members = f.members; setStatus();
+        if (first && me !== host && root.lpTrack) lpTrack("Invite opened", { game: f.game });   // came in on someone's link
+      }
+      else if (f.t === "members") {
+        const before = members.length;
+        members = f.members; host = f.host; setStatus();
+        if (me === host && before < 2 && members.length >= 2 && root.lpTrack) lpTrack("Friend joined", { game });
+      }
       else if (f.t === "msg") { lastSeq = Math.max(lastSeq, f.seq); onMessage && onMessage(f.m, f.from); }
       else if (f.t === "log") { for (const x of f.msgs) { lastSeq = Math.max(lastSeq, x.seq); onMessage && onMessage(x.m, x.from); } }
       else if (f.t === "gone") { app.note(`lost touch with ${f.label}… waiting`); }
@@ -245,17 +253,21 @@
     const w = lobby(el);
     w.innerHTML = `<h2>Making the room…</h2>`;
     const { code: c } = await api("POST", "/r", { game: gameKind, players, host: { id: myId(), name } });
+    if (root.lpTrack) lpTrack("Room made", { game: gameKind });
     const link = `${location.origin}/r/#${c}`;
     const fam = others();
     const text = `Play ${TITLES[gameKind]} with me on That Last Page ✏️ Tap the link to join, no app needed:\n${link}`;
     w.innerHTML = `<h2>Your game is ready!</h2>
       <p class="live-hint">${esc(TITLES[gameKind])} · room <span class="live-code">${esc(c)}</span> · you're ${esc(name)}</p>
       ${fam.length ? `<div class="live-chips"><span class="live-hint">Invite:</span>${fam.map((m) => `<button class="text-button" type="button" data-inv="${esc(m.addr)}">${esc(m.name)}</button>`).join("")}</div>` : ""}
-      <div class="live-actions"><a class="button primary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Invite ${players === 2 ? "a friend" : "friends"} on WhatsApp</a><button class="button" type="button" id="copyLink">Copy the link</button></div>
+      <div class="live-actions"><a class="button primary" target="_blank" rel="noopener" data-track="whatsapp" href="https://wa.me/?text=${encodeURIComponent(text)}">Invite ${players === 2 ? "a friend" : "friends"} on WhatsApp</a><button class="button" type="button" id="copyLink">Copy the link</button></div>
       <p class="live-hint" id="rnote">The game starts when your ${players === 2 ? "friend joins" : "friends join"}.</p>
       <p class="live-hint">Not here right now? You can close this: the room stays open for a day. Tap your own link in WhatsApp to come back.</p><p class="live-hint" id="pushOffer"></p>${change}`;
     w.querySelectorAll("[data-inv]").forEach((b) => b.addEventListener("click", async () => { try { await api("POST", `/r/${c}/invite`, { addr: b.dataset.inv, from: name }); b.textContent = b.textContent.replace(/ ✓ asked$/, "") + " ✓ asked"; } catch (e) { alert(e.message); } }));
     if (root.LPPush) root.LPPush.offer(w.querySelector("#pushOffer"));
+    w.querySelectorAll("[data-track], #copyLink, [data-inv]").forEach((b) => b.addEventListener("click", () => {
+      if (root.lpTrack) lpTrack("Invite sent", { game: gameKind, via: b.dataset.track || (b.dataset.inv ? "family" : "copy") });
+    }));
     const copy = w.querySelector("#copyLink"); if (copy) copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(link); copy.textContent = "Copied"; } catch { prompt("Copy this:", link); } });
     code = c; app.name = name;
     app.note = (t) => { const n = document.getElementById("rnote"); if (n) n.textContent = t; };

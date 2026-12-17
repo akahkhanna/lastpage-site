@@ -132,6 +132,7 @@
     const a = clean($("first").value), b = clean($("second").value);
     history.replaceState(null, "", "#" + encode(a, b));
     $("intro").textContent = "";
+    if (window.lpTrack) lpTrack("FLAMES worked out");
     work(a, b);
   });
   // Your turn: the person it was sent to is usually the second name, so start with theirs.
