@@ -45,37 +45,78 @@
     let onRight = false;
     for (const el of [...book.children]) {
       if (el.matches(".about, [data-right]")) onRight = true;
-      (onRight ? right : left).append(el);
+      (onRight || el.matches(".page-footer") ? right : left).append(el);
     }
     book.append(left, right);
   }
 
   // The landing: your bag on the desk. Tap it, it opens, the notebook comes out and the games
   // are on its last page. Once a visit (the notebook stays out while you go between pages).
-  if (document.body.dataset.page !== "home" || sessionStorage.getItem("lp.bag")) return;
-  root.classList.add("bag-shut");
-  const bag = document.createElement("div");
-  bag.className = "bench-bag";
-  bag.innerHTML = `<button type="button" class="bag-btn" aria-label="Open your bag">
-      <img class="bag-img" src="/bench/art/schoolbag-closed.avif" alt="" width="760" height="507">
-      <img class="bag-book" src="/bench/art/notebook-closed.avif" alt="">
-    </button>
-    <p class="bag-say">Open your bag<small>the last page is inside</small></p>`;
-  top.after(bag);
-  new Image().src = "/bench/art/schoolbag-open.avif";
+  const isHome = document.body.dataset.page === "home";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
-  bag.querySelector("button").addEventListener("click", async () => {
-    if (bag.classList.contains("opening")) return;
-    try { sessionStorage.setItem("lp.bag", "1"); } catch (e) {}
-    bag.classList.add("opening");
-    bag.querySelector(".bag-img").src = "/bench/art/schoolbag-open.avif";
-    await wait(420);
-    bag.classList.add("book-out");
-    await wait(560);
-    root.classList.remove("bag-shut");
-    bag.classList.add("gone");
-    await wait(600);
-    bag.remove();
-  });
+
+  // On the notebook's top edge: make it fill the window (and the screen, where the browser
+  // allows), or shut it and put it back in the bag.
+  if (book) {
+    const tools = document.createElement("div");
+    tools.className = "bk-tools";
+    const canFull = !!document.documentElement.requestFullscreen;
+    tools.innerHTML = `<button type="button" class="bk-tool" data-full aria-pressed="false">⤢ full screen</button>
+      <button type="button" class="bk-tool" data-shut>shut the notebook</button>`;
+    book.append(tools);
+    const fullBtn = tools.querySelector("[data-full]");
+    const setFull = (on) => {
+      root.classList.toggle("bk-full", on);
+      fullBtn.setAttribute("aria-pressed", on);
+      fullBtn.textContent = on ? "⤡ back to the desk" : "⤢ full screen";
+      try { sessionStorage.setItem("lp.full", on ? "1" : ""); } catch (e) {}
+    };
+    if (sessionStorage.getItem("lp.full")) setFull(true);
+    fullBtn.addEventListener("click", () => {
+      const on = !root.classList.contains("bk-full");
+      setFull(on);
+      if (canFull) {
+        if (on && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      }
+    });
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && root.classList.contains("bk-full")) setFull(false); });
+    tools.querySelector("[data-shut]").addEventListener("click", () => {
+      try { sessionStorage.removeItem("lp.bag"); } catch (e) {}
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      setFull(false);
+      if (isHome) shutInBag(); else location.href = home;
+    });
+  }
+
+  // The landing: your bag on the desk. Tap it, it opens, the notebook comes out and the games
+  // are on its last page. Once a visit (the notebook stays out while you go between pages),
+  // and again whenever you shut the notebook.
+  function shutInBag() {
+    root.classList.add("bag-shut");
+    const bag = document.createElement("div");
+    bag.className = "bench-bag";
+    bag.innerHTML = `<button type="button" class="bag-btn" aria-label="Open your bag">
+        <img class="bag-img" src="/bench/art/schoolbag-closed.avif" alt="" width="760" height="507">
+        <img class="bag-book" src="/bench/art/notebook-closed.avif" alt="">
+      </button>
+      <p class="bag-say">Open your bag<small>the last page is inside</small></p>`;
+    top.after(bag);
+    new Image().src = "/bench/art/schoolbag-open.avif";
+    bag.querySelector("button").addEventListener("click", async () => {
+      if (bag.classList.contains("opening")) return;
+      try { sessionStorage.setItem("lp.bag", "1"); } catch (e) {}
+      bag.classList.add("opening");
+      bag.querySelector(".bag-img").src = "/bench/art/schoolbag-open.avif";
+      await wait(420);
+      bag.classList.add("book-out");
+      await wait(560);
+      root.classList.remove("bag-shut");
+      bag.classList.add("gone");
+      await wait(600);
+      bag.remove();
+    });
+  }
+  if (isHome && !sessionStorage.getItem("lp.bag")) shutInBag();
 })();

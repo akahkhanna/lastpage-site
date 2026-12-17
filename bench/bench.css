@@ -106,8 +106,8 @@ html.bench .bench-home .pills li { background:#fffdf8 }
   html.bench, html.bench body { height:100%; overflow:hidden }
   html.bench main.sheet { padding:0 }
   html.bench .sheet > .content, html.bench .sheet > .content.bench-home {
-    position:fixed; z-index:1; left:50%; top:calc(max(100vw * 941 / 1672, 100vh) * .29); bottom:16px;
-    width:min(1280px, calc(100vw - 56px)); margin:0; padding:7px; border:0; border-radius:8px;
+    position:fixed; z-index:1; left:50%; top:clamp(150px, 25vh, calc(max(100vw * 941 / 1672, 100vh) * .29)); bottom:16px;
+    width:min(1480px, calc(100vw - 56px)); transition:top .35s ease, bottom .35s ease, width .35s ease, opacity .6s ease; margin:0; padding:7px; border:0; border-radius:8px;
     display:grid; grid-template-columns:1fr 1fr; background:#8a4b24; color:var(--ink);
     box-shadow:0 2px 0 #b9773f inset, 0 22px 50px #3a1d0870, 0 3px 0 #e8dfcc, 0 6px 0 #d9ccb2;
     transform:translateX(-50%) rotate(-.25deg) }
@@ -132,3 +132,33 @@ html.bench .bench-home .pills li { background:#fffdf8 }
   .bench-home .game-name { min-height:46px; font-size:clamp(15px, 1.5vw, 19px) }
   .bench-home .bk-right .game-section:first-child { margin-top:0 }
 }
+
+/* Full screen and shut: two tabs on the notebook's top edge (spread only). */
+.bk-tools { display:none }
+@media (min-width:900px) and (min-aspect-ratio:5/4) {
+  .bk-tools { display:flex; gap:6px; position:absolute; z-index:3; right:22px; top:-30px }
+  .bk-tool { padding:5px 12px 9px; border:0; border-radius:8px 8px 0 0; background:#8a4b24; color:#fbe9d2; font:700 13px var(--body); cursor:pointer; box-shadow:0 -2px 6px #0003 }
+  .bk-tool:hover { background:#a35a2c }
+  html.bk-full .sheet > .content, html.bk-full .sheet > .content.bench-home { top:44px; bottom:10px; width:calc(100vw - 20px) }
+  html.bk-full .bk-tools { top:-30px }
+  html.bk-full .bench-top { opacity:.0; pointer-events:none }
+  html.bk-full .bench-top:hover, html.bk-full .bench-top:focus-within { opacity:1 }
+  /* The landing fits its page: the pills are said in the lede anyway. */
+  .bench-home .pills { display:none }
+  .bench-home .bk-left .install-line { display:none }
+}
+@media (min-width:900px) and (min-aspect-ratio:5/4) and (max-height:820px) {
+  .bench-home .art { height:76px } .bench-home .page-heading p.hero-line { font-size:clamp(26px, 2.5vw, 34px) }
+  .bench-home .game-name { min-height:40px; padding:8px 13px; font-size:16px } .bench-home .lede { margin-bottom:8px } .bench-home .bk-left { padding-top:16px }
+}
+
+/* Going from page to page: the classroom stays put and only the notebook changes. */
+@view-transition { navigation:auto }
+.bench-scene { view-transition-name:bench-scene }
+.bench-top { view-transition-name:bench-top }
+html.bench .sheet > .content { view-transition-name:notebook }
+::view-transition-old(notebook) { animation:.18s ease-in both bk-leave }
+::view-transition-new(notebook) { animation:.28s ease-out both bk-come }
+@keyframes bk-leave { to { opacity:0 } }
+@keyframes bk-come { from { opacity:0; transform:translateY(8px) } }
+@media (prefers-reduced-motion:reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important } }
