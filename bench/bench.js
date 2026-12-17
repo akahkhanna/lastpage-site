@@ -48,6 +48,14 @@
       (onRight || el.matches(".page-footer") ? right : left).append(el);
     }
     book.append(left, right);
+    // A page with nothing of its own for the right (the daily puzzles): today's three there.
+    if (![...right.children].some((el) => !el.matches(".page-footer"))) {
+      const here = location.pathname;
+      const p = (href, name, what) => `<li><a href="${href}"${here === href ? ' aria-current="page"' : ""}><b>${name}</b><small>${what}</small></a></li>`;
+      right.insertAdjacentHTML("afterbegin", `<section class="bk-today"><h2>Today's puzzles</h2>
+        <p>New every day, the same for everyone. Beat your family's times on the <a href="/board/">family board</a>.</p>
+        <ul>${p("/test/sudoku.html", "Mini sudoku", "every row, column and box")}${p("/test/dots.html", "Dot to dot", "one line through every square")}${p("/test/trail.html", "Word trail", "find the words in the letters")}</ul></section>`);
+    }
   }
 
   // The landing: your bag on the desk. Tap it, it opens, the notebook comes out and the games
@@ -70,9 +78,7 @@
       root.classList.toggle("bk-full", on);
       fullBtn.setAttribute("aria-pressed", on);
       fullBtn.textContent = on ? "⤡ back to the desk" : "⤢ full screen";
-      try { sessionStorage.setItem("lp.full", on ? "1" : ""); } catch (e) {}
     };
-    if (sessionStorage.getItem("lp.full")) setFull(true);
     fullBtn.addEventListener("click", () => {
       const on = !root.classList.contains("bk-full");
       setFull(on);

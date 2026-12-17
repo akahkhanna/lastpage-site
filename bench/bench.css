@@ -162,3 +162,22 @@ html.bench .sheet > .content { view-transition-name:notebook }
 @keyframes bk-leave { to { opacity:0 } }
 @keyframes bk-come { from { opacity:0; transform:translateY(8px) } }
 @media (prefers-reduced-motion:reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important } }
+
+/* The daily puzzles' right page: today's three, the one you're on ticked. */
+.bk-today h2 { margin:0 0 6px; font:700 26px/1.2 var(--display) }
+.bk-today p { margin:0 0 14px; color:var(--muted) }
+.bk-today ul { margin:0; padding:0; list-style:none }
+.bk-today li a { display:flex; flex-direction:column; padding:8px 0 7px; border-bottom:1px dashed #9db7d6; text-decoration:none; color:var(--ink) }
+.bk-today li a b { font:700 21px/1.25 Kalam, var(--display); color:#2b4c8c }
+.bk-today li a small { color:var(--muted); font-size:14px }
+.bk-today li a[aria-current] b::after { content:" ✓ you're here"; color:var(--red); font-size:15px }
+.bk-today li a:hover b { color:var(--red) }
+
+/* The daily puzzle fits its page (the number pad under the sudoku too). */
+@media (min-width:900px) and (min-aspect-ratio:5/4) {
+  .bk-left { container-type:size }
+  .bk-left canvas#grid { width:min(100%, 100cqh - 240px) !important; height:auto !important; margin-inline:0 }
+  .bk-left canvas#grid:has(+ .rows) { width:min(100%, 100cqh - 400px) !important }
+  .bk-left div#grid { max-width:min(360px, 100cqh - 300px); margin-block:8px }
+  .bk-left div#grid button { font-size:clamp(16px, 4.2cqh, 28px) }
+}

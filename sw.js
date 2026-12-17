@@ -1,6 +1,6 @@
 // That Last Page, installed: the pages and fonts are kept so the daily puzzles open without
 // signal; anything live (rooms, tests, the board) always goes to the network.
-const CACHE = "lastpage-v32";
+const CACHE = "lastpage-v33";
 const META = "lastpage-meta";   // this browser's test address, for the push handler
 const KEEP = ["/", "/app/", "/app/app.js", "/app/app.css", "/installed.js", "/games/", "/help/", "/test/sudoku.html", "/test/dots.html", "/test/trail.html", "/test/test.css", "/test/dare.js",
   "/test/sudoku.js", "/test/dots.js", "/test/trail.js", "/play/", "/play/book.js", "/teacher/teacher.js", "/teacher/teacher.css", "/teacher/mrs-t.avif", "/bench/bench.js", "/bench/bench.css", "/bench/art/classroom-wide.avif", "/bench/art/cricket-desk-wide.avif", "/bench/art/classroom-portrait.avif", "/bench/art/mrs-t-board.avif", "/bench/art/mrs-t-caught.avif", "/bench/art/schoolbag-closed.avif", "/bench/art/schoolbag-open.avif", "/bench/art/notebook-closed.avif", "/play/play.js", "/play/room.js", "/play/live.js", "/play/solo.js", "/homework/", "/homework/homework.js",

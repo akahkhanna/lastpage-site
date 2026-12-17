@@ -148,10 +148,14 @@
       if (chase) html += `<p class="note">${esc(t0)} ${first.runs}/${first.wickets}</p>`;
       if (!cur.over) {
         html += `<p class="note">${chase ? `${esc(t1)} need ${Math.max(target - chase.runs, 0)} off ${18 - chase.legal}` : `${esc(t0)} batting`}</p>`;
+        const call = lastPage == null ? "" : { W: "OUT!!", nb: "no ball! +1", 6: "6!! SIXER", 4: "4!! FOUR" }[P.ball(lastPage)] ?? P.ball(lastPage);
         if (myInnings) {
-          const call = lastPage == null ? "" : { W: "OUT!!", nb: "no ball! +1", 6: "6!! SIXER", 4: "4!! FOUR" }[P.ball(lastPage)] ?? P.ball(lastPage);
           html += `<div class="bk-row">${Book.html(lastPage)}<span class="call">${call}</span></div><p class="note">tap the book to flip ↻</p>`;
-        } else html += `<p class="note">${esc(curTeam)} flipping on their side… ${lastPage != null ? "page " + lastPage : ""}</p>`;
+        } else {
+          // Their innings: the same book flips in front of you, page by page as they flip it.
+          html += `<div class="bk-row bk-theirs">${Book.html(lastPage, `${esc(curTeam)} flipping`)}<span class="call">${call}</span></div>
+            <p class="note">${esc(curTeam)} flipping on their side…</p>`;
+        }
       }
       html += `<p class="note"><b>${esc(curTeam)}</b></p>` + card(cur);
       if (first.over && !chase) {
@@ -166,7 +170,7 @@
       }
       html += `<p class="note" id="rnote"></p>`;
       el.innerHTML = html;
-      Book.onFlip(el, flip);
+      if (!el.querySelector(".bk-theirs")) Book.onFlip(el, flip);
       const again = el.querySelector("#newMatch"); if (again) again.addEventListener("click", () => {
         if (c.restart) return c.restart();
         c.send({ again: {} }); rematch();
@@ -183,7 +187,20 @@
       await Book.riffle(el, page);
       lastPage = page; flipping = false; render();
     }
-    function land(page) { if (q) q.push(page); else p.push(page); lastPage = page; startChase(); render(); }
+    // Their pages arrive as they flip; each one riffles over in turn before it counts on the card.
+    const incoming = [];
+    let landing = false;
+    function land(page) { incoming.push(page); if (!landing) drain(); }
+    async function drain() {
+      landing = true;
+      while (incoming.length) {
+        const page = incoming.shift();
+        if (el.querySelector(".bk-theirs")) await Book.riffle(el, page);
+        if (q) q.push(page); else p.push(page);
+        lastPage = page; startChase(); render();
+      }
+      landing = false;
+    }
     let chaseAsked = false;
     function rematch() { hostBatsFirst = !hostBatsFirst; iBatFirst = (c.me === c.host) === hostBatsFirst; p = []; q = null; lastPage = null; chaseAsked = false; render(); }
     function startChase() { if (chaseAsked && P.innings(p).over && !q) { q = []; lastPage = null; chaseAsked = false; } }

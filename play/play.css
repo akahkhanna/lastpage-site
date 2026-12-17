@@ -89,3 +89,7 @@ input.name, .content input { width: 220px; display: inline-block; }
 .bk-row .call { font-size:40px; line-height:1.1 }
 .bk-row + .note { font-size:15px }
 table.card { font-size:17px }
+
+/* Their innings in book cricket: the book flips by itself, nothing to tap or shut. */
+.bk-theirs .tb-shut { display:none }
+.bk-theirs .tb-wrap, .bk-theirs .tb-closed { pointer-events:none; cursor:default }

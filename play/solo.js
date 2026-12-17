@@ -56,9 +56,9 @@
       const next = () => {
         if (P.innings(q, target).over) return;
         const pg = page(); q.push(pg); say({ page: { _0: pg } });
-        later(next, 900);
+        later(next, 2100);   // about as long as the book takes to riffle and land
       };
-      later(next, 900);
+      later(next, 1200);
     }
     return {
       hear(m) {
