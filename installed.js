@@ -21,9 +21,25 @@
   const NO = "lp.install.no";
   try { if (Date.now() - (+localStorage.getItem(NO) || 0) < 14 * 86400000) return; } catch {}
 
+  // iPhone Safari never offers to install: say how (it's also how notifications work there).
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    const put = () => {
+      const box = document.querySelector(".home-asks");
+      if (!box) return;
+      const p = document.createElement("p");
+      p.className = "install-line";
+      p.innerHTML = '<span>📲 Put it on your home screen: tap <b>Share</b> <span aria-hidden="true">⎋</span>, then <b>Add to Home Screen</b>. Then you can turn on notifications too.</span>'
+        + ' <button type="button" class="install-no" data-no aria-label="Not now">×</button>';
+      box.prepend(p);
+      p.querySelector("[data-no]").addEventListener("click", () => { p.remove(); try { localStorage.setItem(NO, String(Date.now())); } catch {} });
+    };
+    if (document.readyState === "loading") addEventListener("DOMContentLoaded", put); else put();
+    return;
+  }
+
   addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
-    const main = document.querySelector("main .bk-left") || document.querySelector("main .content, main .wrap, main");
+    const main = document.querySelector(".home-asks") || document.querySelector("main .bk-left") || document.querySelector("main .content, main .wrap, main");
     if (!main) return;
     const p = document.createElement("p");
     p.className = "install-line";

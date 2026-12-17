@@ -60,6 +60,7 @@
   let btn, tip, on = false;
   function paint() {
     if (!btn) return;
+    if (on) btn.classList.remove("bell-ring");
     btn.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${BELL}${on ? "" : SLASH}</svg><span class="bell-label">${on ? "Notifications on" : "Notifications off"}</span>`;
     btn.style.color = on ? "var(--red)" : "var(--muted)";
     btn.setAttribute("aria-pressed", String(on));
@@ -128,6 +129,23 @@
     paint();
     checkFamilies().catch(() => {});
     try { const sub = await current(); if (sub) { on = true; paint(); register(sub).catch(() => {}); } } catch {}
+    askHome();
+  }
+  // The home page: "turn on notifications", with an arrow up at the bell, which rings until
+  // they're on. Not where they can't work (iPhone before it's on the home screen says how instead).
+  function askHome() {
+    const box = document.querySelector(".home-asks");
+    if (!box || on || inAppBrowser || !supported || Notification.permission === "denied") return;
+    btn.classList.add("bell-ring");
+    const p = document.createElement("p");
+    p.className = "notify-line";
+    p.innerHTML = `<span class="nl-arrow" aria-hidden="true">${matchMedia("(max-aspect-ratio: 1/1)").matches ? "↖" : "↗"}</span><button type="button" class="text-button">🔔 Turn on notifications</button>
+      <small>to hear when it's your turn, a friend joins, or the day's puzzles are out</small>`;
+    box.append(p);
+    p.querySelector("button").onclick = async () => {
+      await toggle().catch(() => {});
+      if (on) { btn.classList.remove("bell-ring"); p.textContent = "🔔 Notifications on."; setTimeout(() => p.remove(), 2500); }
+    };
   }
   // On a page where the reason is plain (waiting for a friend): one line offering notifications.
   async function offer(box) {

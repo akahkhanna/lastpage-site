@@ -69,6 +69,15 @@
     }
   }
 
+  // The home page's two asks (put it on your home screen; turn on notifications), filled in
+  // by installed.js and push.js. Top of the first page on a phone; the right page on a spread.
+  if (book && document.body.dataset.page === "home") {
+    const asks = document.createElement("div");
+    asks.className = "home-asks";
+    const spread = matchMedia("(min-width: 900px) and (min-aspect-ratio: 5/4)").matches;
+    (book.querySelector(spread ? ".bk-right" : ".bk-left") || book).prepend(asks);
+  }
+
   // On a phone (one page, scrolling): once you pick how to play, the game comes up into view.
   if (book) document.addEventListener("click", (e) => {
     if (!matchMedia("(max-aspect-ratio: 1/1)").matches || !e.target.closest("[data-act]:not([data-act=link])")) return;
