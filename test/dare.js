@@ -46,6 +46,14 @@
     let addr = "", fams = [];
     try { addr = localStorage.getItem("lp.address") || ""; fams = JSON.parse(localStorage.getItem("lp.families") || "[]"); } catch {}
     if (root.lpTrack) lpTrack("Puzzle done", { puzzle, family: fams.length ? "yes" : "no" });
+    // Kept for the day too, so joining a family later today still puts today's times on its board
+    // (homework.js sends them on joining).
+    try {
+      let k = JSON.parse(localStorage.getItem("lp.board.today") || "null");
+      if (!k || k.day !== day) k = { day, results: {} };
+      k.results[puzzle] = { s: secs, h: hints || 0 };
+      localStorage.setItem("lp.board.today", JSON.stringify(k));
+    } catch {}
     if (!addr || !fams.length) return;
     fetch("https://lastpage-api.akkikhanna.workers.dev/a/" + addr + "/result", { method: "POST", headers: { "Content-Type": "application/json" },
       // The families too, so the first of them to finish today can tell the others.

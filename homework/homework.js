@@ -46,6 +46,16 @@
   // ---------- families: joined once, then names instead of addresses ----------
   const families = () => { try { return JSON.parse(localStorage.getItem("lp.families") || "[]"); } catch { return []; } };
   const saveFamily = (f) => { const all = families().filter((x) => x.code !== f.code); all.push(f); remember("lp.families", JSON.stringify(all)); };
+  // Just joined or made a family: today's puzzles already done here go up now (test/dare.js keeps
+  // them), so the board doesn't show "not yet" for someone who played before joining.
+  function postToday() {
+    let k = null; try { k = JSON.parse(localStorage.getItem("lp.board.today") || "null"); } catch {}
+    const d = new Date(), today = Math.max(0, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 10, 1)) / 86400000));
+    if (!k || k.day !== today) return;
+    const fams = families().map((f) => f.code).slice(0, 5);
+    for (const [puzzle, r] of Object.entries(k.results || {}))
+      api("POST", "/a/" + myAddress() + "/result", { day: today, puzzle, seconds: r.s, hints: r.h || 0, fams }).catch(() => {});
+  }
   const dropFamily = (code) => remember("lp.families", JSON.stringify(families().filter((x) => x.code !== code)));
   const me = () => ({ name: (recall("lp.from") || "Someone").slice(0, 20), addr: myAddress() });
   const isMe = (m) => m.addr === myAddress() || (m.addrs || []).includes(myAddress());
@@ -307,7 +317,7 @@
   $("startFam").addEventListener("click", async () => {
     const name = $("famName").value.trim().slice(0, 20); if (!name) return;
     if (!recall("lp.from")) { const n = prompt("Your name, as the family will see it:"); if (n) remember("lp.from", n.trim().slice(0, 20)); }
-    try { saveFamily(await api("POST", "/f", { name, member: me() })); $("famName").value = ""; renderFamilies(); closePane(); }
+    try { saveFamily(await api("POST", "/f", { name, member: me() })); postToday(); $("famName").value = ""; renderFamilies(); closePane(); }
     catch (e) { alert(e.message); }
   });
   $("joinFam").addEventListener("click", () => previewFamily($("famCode").value));
@@ -331,7 +341,7 @@
   async function joinFamily(code) {
     code = (code || "").trim().toUpperCase(); if (!isCode(code)) return;
     try {
-      const f = await api("POST", "/f/" + code + "/join", me()); saveFamily(f); renderFamilies();
+      const f = await api("POST", "/f/" + code + "/join", me()); saveFamily(f); postToday(); renderFamilies();
       const others = f.members.filter((m) => !isMe(m)).map((m) => m.name);
       $("hubNote").hidden = false; $("hubNote").textContent = `You're in ${f.name}` + (others.length ? ` with ${others.join(", ")}. Game invites and challenges find you here now.` : ". Invite someone, and games go by name.");
     }
